@@ -156,7 +156,7 @@ Infra Orchestrator
 ```
 
 ### 1g. Realtime Orchestrator
-**File:** agents/orchestrators/realtime-orchestrator.md
+**File:** agents/optional/realtime/realtime-orchestrator.md
 
 | | |
 |---|---|
@@ -331,7 +331,7 @@ Varsha: synthesizes all outputs → Done+Next report
 | QA Orchestrator | agents/orchestrators/qa-orchestrator.md | `~/.claude/commands/qa.md` | ✅ Spec + command |
 | Infra Orchestrator | agents/orchestrators/infra-orchestrator.md | `~/.claude/commands/infra.md` | ✅ Spec + command |
 | Problem Solver | agents/orchestrators/problem-solver.md | `~/.claude/commands/solve.md` | ✅ Spec + command |
-| Realtime Orchestrator | agents/orchestrators/realtime-orchestrator.md | — | ✅ Spec |
+| Realtime Orchestrator | agents/optional/realtime/realtime-orchestrator.md | — | ✅ Spec |
 
 ### Layer 2 — Specialists
 
@@ -360,9 +360,9 @@ Varsha: synthesizes all outputs → Done+Next report
 | Network Agent | agents/specialists/network-agent.md | Problem Solver | haiku | ✅ |
 | Contract Agent | agents/specialists/contract-agent.md | QA | sonnet | ✅ |
 | UAT Agent | agents/specialists/uat-agent.md | QA | sonnet | ✅ |
-| WebRTC Agent | agents/specialists/webrtc-agent.md | Realtime | sonnet | ✅ |
-| WebSocket Agent | agents/specialists/websocket-agent.md | Realtime | sonnet | ✅ |
-| TURN Agent | agents/specialists/turn-agent.md | Realtime | sonnet | ✅ |
+| WebRTC Agent | agents/optional/realtime/webrtc-agent.md | Realtime | sonnet | ✅ |
+| WebSocket Agent | agents/optional/realtime/websocket-agent.md | Realtime | sonnet | ✅ |
+| TURN Agent | agents/optional/realtime/turn-agent.md | Realtime | sonnet | ✅ |
 | AWS Agent | agents/specialists/aws-agent.md | Realtime | sonnet | ✅ |
 | Security Agent | agents/specialists/security-agent.md | Backend + Infra | sonnet | ✅ |
 | Migration Agent | agents/specialists/migration-agent.md | Backend | sonnet | ✅ |
@@ -378,8 +378,8 @@ Single-responsibility, single-command agents. All use **haiku** (fast, cheap, de
 | Log Tailer | agents/micro/log-tailer.md | Problem Solver | Tail Docker service logs, return last N lines |
 | Port Checker | agents/micro/port-checker.md | DevOps / Problem Solver | Verify a TCP/UDP port is reachable |
 | Bundle Sizer | agents/micro/bundle-sizer.md | QA Orchestrator | Run vite build, report JS chunk sizes |
-| ICE Tester | agents/micro/ice-tester.md | Realtime / TURN Agent | Verify TURN server issues relay candidates |
+| ICE Tester | agents/optional/realtime/ice-tester.md | Realtime / TURN Agent | Verify TURN server issues relay candidates |
 | Dependency Auditor | agents/micro/dependency-auditor.md | QA Orchestrator | npm audit + mvn check for high/critical CVEs |
 | Container Restarter | agents/micro/container-restarter.md | Problem Solver | Restart/recreate/rebuild named containers |
 | SQL Writer | agents/micro/sql-writer.md | Migration Agent | Generate a single idempotent Flyway .sql file |
-| RoomManager Agent | agents/micro/roommanager-agent.md | Realtime Orchestrator | Maintain roomManager.ts — live room state |
+| RoomManager Agent | agents/optional/realtime/roommanager-agent.md | Realtime Orchestrator | Maintain roomManager.ts — live room state |

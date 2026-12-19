@@ -1,6 +1,6 @@
 # varsha-kit (portable)
 
-A stack-agnostic Claude Code agent kit: a trimmed root orchestrator, 62 generic subagent specs, two
+A stack-agnostic Claude Code agent kit: a trimmed root orchestrator, 54 generic subagent specs, two
 enforcement hooks, and an output style. Sanitized for use in any repo — no personal accounts, hosts,
 keys or project identity inside.
 
@@ -9,8 +9,8 @@ keys or project identity inside.
 | Path | What it is |
 |---|---|
 | `commands/varsha.md` | the root orchestrator (v2, ~119 lines) — scope, route, gate |
-| `agents/` | 62 specs + `graph.json` — 7 orchestrators, 32 specialists, 8 micro install by default (47) |
-| `agents/optional/realtime/` | 7 WebRTC / TURN / signaling specs; **not installed** unless `--with-realtime` |
+| `agents/` | 54 specs + `graph.json` — 48 install by default (7 orchestrators, 33 specialists, 8 micro) |
+| `agents/optional/realtime/` | 6 WebRTC / TURN / signaling specs; **not installed** unless `--with-realtime` |
 | `docs/lifecycle/` | 8 SDLC phase playbooks — **documentation**, not installable agents |
 | `agents/tools/install-agents.py` | generates spawnable frontmatter from `graph.json` into a target repo |
 | `hooks/guard-test-edits.sh` | asks before a test file is edited |
@@ -49,11 +49,11 @@ python3 "$KIT/agents/tools/install-agents.py" /path/to/repo --dry-run
 python3 "$KIT/agents/tools/install-agents.py" /path/to/repo
 ```
 
-That writes **47** agents plus `PROJECT-PROFILE.md` into `/path/to/repo/.claude/agents/`. Every
+That writes **48** agents plus `PROJECT-PROFILE.md` into `/path/to/repo/.claude/agents/`. Every
 spec's Step 0 points at `.claude/agents/PROJECT-PROFILE.md`, so the profile has to travel with the
 agents — the installer copies it for you.
 
-The 7 realtime specs (WebRTC, TURN/ICE, signaling, session state) are skipped unless the project
+The 6 realtime specs (WebRTC, TURN/ICE, signaling, session state) are skipped unless the project
 actually has a realtime surface — `coturn/`, a `socket.io` dependency, `RTCPeerConnection` in `src`,
 or a signaling / videocall service:
 
@@ -61,7 +61,10 @@ or a signaling / videocall service:
 python3 "$KIT/agents/tools/install-agents.py" /path/to/repo --with-realtime   # 54 agents
 ```
 
-Re-running is idempotent: it overwrites the generated copies and never touches the kit's own specs.
+Re-running overwrites the generated copies and never touches the kit's own specs. If a spec moved
+between kit versions, the old generated copy is still there and still spawnable — the installer
+reports those and `--prune` deletes them. Only files whose `name:` is a kit agent are ever
+considered, so a project's own agents are never touched.
 
 ## Read this before you expect it to help
 
