@@ -30,6 +30,9 @@ jobs:
       - name: Agent specs declare model and tools
         run: python3 scripts/check_specs.py
 
+      - name: In-repo doc references resolve
+        run: python3 scripts/check_links.py
+
       - name: No project identity
         run: bash scripts/check_identity.sh
 

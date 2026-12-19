@@ -4,7 +4,7 @@
 > diagnostic templates below are generic and stay as-is — but every concrete **service name, port,
 > and health endpoint** you feed them comes from the PROFILE + live detection, never ExampleApp's.
 > Run the realtime/WebSocket checks only if PROFILE `realtime: yes`. Missing field → detect it from
-> the project, don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
+> the project, don't guess. See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Problem Solver Orchestrator
 **Single responsibility:** Gather network/HTTP evidence and report findings. Does not fix — reports to Problem Solver.

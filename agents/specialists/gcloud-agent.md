@@ -5,7 +5,7 @@
 > config + live cloud CLI (`gcloud config get-value project`, `gcloud auth list`) — **never**
 > hardcoded to ExampleApp. Only act when PROFILE `deploy.cloud = gcp`; if the cloud is `aws`/`oci`/
 > `none`, this agent is dormant. Missing field → detect it, don't guess.
-> See `~/varsha-kit/PROJECT-PROFILE.md`.
+> See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Infra Orchestrator
 **Single responsibility:** Authenticate with Google Cloud, enable required APIs, and configure the GCP project.

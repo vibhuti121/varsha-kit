@@ -2,7 +2,7 @@
 
 > **Project-agnostic by design.** This fleet works on *any* web project, not one app. At task start
 > Varsha runs Step 0 and writes a **PROJECT PROFILE** (root, base-package, services+stacks, datastores,
-> realtime yes/no, deploy target) into the run ledger — see `PROJECT-PROFILE.md`. Every orchestrator
+> realtime yes/no, deploy target) into the run ledger — see `.claude/agents/PROJECT-PROFILE.md`. Every orchestrator
 > and specialist reads that profile and takes service names, ports, entities, routes, and deploy
 > identity **from there or by detection** — never from hardcoded values. The tech templates
 > (Spring/Vite/Node/Docker) are kept and guarded by detected stack. Concrete ExampleApp details below

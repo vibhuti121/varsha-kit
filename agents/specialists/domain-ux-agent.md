@@ -4,7 +4,7 @@
 > framework, the **primary entity** the app is built around (the thing users browse/list/buy/manage —
 > derive it from the data contract, NOT a fixed "product"), and the **client API contract** (where
 > `api.*`/`types.*` or the data layer lives). Never assume a particular project's catalogue or
-> domain. Missing field → detect it, don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
+> domain. Missing field → detect it, don't guess. See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Frontend Orchestrator
 **Single responsibility:** Make the app's **primary data surfaces** feel rich and alive by surfacing

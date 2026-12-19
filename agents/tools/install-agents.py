@@ -2,7 +2,7 @@
 """
 install-agents.py — Generate spawnable Claude Code subagents from the Varsha graph.
 
-The kit's SSOT agent files (~/varsha-kit/agents/{orchestrators,specialists,micro}/*.md) are
+The kit's SSOT agent files (agents/{orchestrators,specialists,micro,optional}/**/*.md) are
 deliberately frontmatter-FREE so they read as plain prose specs. Claude Code, however, only
 discovers and SPAWNS a markdown file as a subagent if it has YAML frontmatter (name/description,
 optional model/tools). This script reads graph.json (the structured SSOT), and for every node that
@@ -38,7 +38,7 @@ import re
 import sys
 from pathlib import Path
 
-KIT_ROOT = Path(__file__).resolve().parent.parent          # ~/varsha-kit/agents
+KIT_ROOT = Path(__file__).resolve().parent.parent          # <kit>/agents
 GRAPH = KIT_ROOT / "graph.json"
 OPTIONAL_PREFIX = "agents/optional"
 USER_AGENTS = Path.home() / ".claude" / "agents"
@@ -165,11 +165,24 @@ def main():
               f"but verify): {clashes}\n")
 
     dest_root = target / ".claude" / "agents"
+
+    # Every spec's Step 0 says "see .claude/agents/PROJECT-PROFILE.md", which is a path in the
+    # TARGET repo, not in the kit. Copy it in, or that instruction resolves to nothing - the
+    # defect this installer previously shipped.
+    profile_src = KIT_ROOT.parent / "PROJECT-PROFILE.md"
+    if not profile_src.is_file():
+        sys.exit(f"ERROR: {profile_src} is missing; every spec references it at Step 0")
+    if not args.dry_run:
+        dest_root.mkdir(parents=True, exist_ok=True)
+        (dest_root / "PROJECT-PROFILE.md").write_text(profile_src.read_text())
+    print(f"{'WOULD COPY' if args.dry_run else 'COPIED'} PROJECT-PROFILE.md -> "
+          f"{dest_root / 'PROJECT-PROFILE.md'}\n")
+
     rows = []
     written = 0
     for node in nodes:
         spec_rel = node["spec"]                       # e.g. agents/orchestrators/backend-orchestrator.md
-        src = (KIT_ROOT.parent / spec_rel).resolve()  # KIT_ROOT.parent == ~/varsha-kit
+        src = (KIT_ROOT.parent / spec_rel).resolve()  # KIT_ROOT.parent == the kit root
         if not src.is_file():
             print(f"WARNING: spec missing on disk, skipped: {spec_rel}")
             continue

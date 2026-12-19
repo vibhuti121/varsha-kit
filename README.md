@@ -23,29 +23,45 @@ keys or project identity inside.
 
 ## Install
 
+Clone it anywhere — nothing in the kit assumes a particular location.
+
 ```bash
-git clone <this-repo> ~/varsha-kit
-cp ~/varsha-kit/commands/varsha.md        ~/.claude/commands/
-mkdir -p ~/.claude/output-styles ~/.claude/hooks
-cp ~/varsha-kit/output-styles/founder.md  ~/.claude/output-styles/
-cp ~/varsha-kit/hooks/*.sh                ~/.claude/hooks/ && chmod +x ~/.claude/hooks/*.sh
+git clone https://github.com/vibhuti121/varsha-kit.git
+cd varsha-kit
+export KIT="$PWD"
+```
+
+The command, output style and hooks are **user-level**:
+
+```bash
+mkdir -p ~/.claude/commands ~/.claude/output-styles ~/.claude/hooks
+cp "$KIT/commands/varsha.md"       ~/.claude/commands/
+cp "$KIT/output-styles/founder.md" ~/.claude/output-styles/
+cp "$KIT/hooks/"*.sh               ~/.claude/hooks/
+chmod +x ~/.claude/hooks/*.sh
 # then merge settings-fragment.json's "hooks" block into ~/.claude/settings.json
 ```
 
 The agent fleet is installed **per repo**, not globally:
 
 ```bash
-python3 ~/varsha-kit/agents/tools/install-agents.py /path/to/repo --dry-run
-python3 ~/varsha-kit/agents/tools/install-agents.py /path/to/repo
+python3 "$KIT/agents/tools/install-agents.py" /path/to/repo --dry-run
+python3 "$KIT/agents/tools/install-agents.py" /path/to/repo
 ```
 
-That installs **47** agents. The 7 realtime specs (WebRTC, TURN/ICE, signaling, session state) are
-skipped unless the project actually has a realtime surface — `coturn/`, a `socket.io` dependency,
-`RTCPeerConnection` in `src`, or a signaling / videocall service:
+That writes **47** agents plus `PROJECT-PROFILE.md` into `/path/to/repo/.claude/agents/`. Every
+spec's Step 0 points at `.claude/agents/PROJECT-PROFILE.md`, so the profile has to travel with the
+agents — the installer copies it for you.
+
+The 7 realtime specs (WebRTC, TURN/ICE, signaling, session state) are skipped unless the project
+actually has a realtime surface — `coturn/`, a `socket.io` dependency, `RTCPeerConnection` in `src`,
+or a signaling / videocall service:
 
 ```bash
-python3 ~/varsha-kit/agents/tools/install-agents.py /path/to/repo --with-realtime   # 54 agents
+python3 "$KIT/agents/tools/install-agents.py" /path/to/repo --with-realtime   # 54 agents
 ```
+
+Re-running is idempotent: it overwrites the generated copies and never touches the kit's own specs.
 
 ## Read this before you expect it to help
 

@@ -1,7 +1,7 @@
 # Migration Agent — Layer 2 Specialist
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
-> Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take the target service name, its
+> Varsha at Step 0 — see `.claude/agents/PROJECT-PROFILE.md`). Take the target service name, its
 > datastore (from PROFILE `datastores`), and the **table/collection + entity from the API
 > contract** — never assume ExampleApp's `users`/`rooms` or its two-service set. If a needed field is
 > missing, detect it from the project and note the gap; don't guess.

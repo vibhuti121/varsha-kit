@@ -5,7 +5,7 @@
 > from the PROFILE + the live API contract passed to you — never assume ExampleApp's. Enumerate the
 > frontend dir, the backend services, and the signaling service (if PROFILE `realtime: yes`) from the
 > PROFILE. Missing field → detect it from the project, don't guess.
-> See `~/varsha-kit/PROJECT-PROFILE.md`.
+> See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** QA Orchestrator
 **Single responsibility:** Verify that every frontend API call and socket event has a matching backend handler, and that request/response shapes align.

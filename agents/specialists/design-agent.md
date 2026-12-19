@@ -4,7 +4,7 @@
 > framework + the project's existing **design system / token layer** (detect it: a `tokens.css` /
 > theme file, `:root` CSS custom properties, a Tailwind config, or the existing page CSS) — never
 > assume a particular project's palette or brand. Missing field → detect it, don't guess.
-> See `~/varsha-kit/PROJECT-PROFILE.md`.
+> See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Frontend Orchestrator
 **Single responsibility:** Answer "what should this surface look like?" with **real, distinct design

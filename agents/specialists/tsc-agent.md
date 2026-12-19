@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. Take the frontend
 > framework + bundler + whether the project is typed (from `package.json` / `tsconfig*`) — never
 > assume ExampleApp's React/Vite/TS-strict setup. Missing field → detect it, don't guess.
-> See `~/varsha-kit/PROJECT-PROFILE.md`.
+> See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Frontend Orchestrator
 **Single responsibility:** Run the project's typechecker, diagnose errors, apply fixes.

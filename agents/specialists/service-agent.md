@@ -1,7 +1,7 @@
 # Service Agent — Layer 2 Specialist
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
-> Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take the target service name, its
+> Varsha at Step 0 — see `.claude/agents/PROJECT-PROFILE.md`). Take the target service name, its
 > detected stack, the base package, and the **domain (entities + operations) from the API
 > contract** — never assume ExampleApp's `Room`/`User`/`Jwt`. If a needed field is missing, detect
 > it from the project and note the gap; don't guess.

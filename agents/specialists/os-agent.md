@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. The diagnostic commands
 > below are generic and stay as-is — but any concrete **service name, port, or process pattern** you
 > plug into them comes from the PROFILE + live detection, never ExampleApp's. Missing field → detect
-> it from the project, don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
+> it from the project, don't guess. See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Problem Solver Orchestrator
 **Single responsibility:** Gather OS/kernel/process evidence and report findings. Does not fix — reports to Problem Solver.

@@ -1,7 +1,7 @@
 # Hooks Agent — Layer 2 Specialist
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (see
-> `~/varsha-kit/PROJECT-PROFILE.md`). Take the realtime hook/file names, ICE/TURN identity, gateway
+> `.claude/agents/PROJECT-PROFILE.md`). Take the realtime hook/file names, ICE/TURN identity, gateway
 > URL, and session entity **from there or from live detection** — never assume ExampleApp's.
 > Missing field → detect it, don't guess.
 >

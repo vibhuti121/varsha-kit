@@ -4,7 +4,7 @@
 > framework + build command, whether the app is **served from a container/bundle**, the public/served
 > URL, and any screenshot/Lighthouse harness the repo defines — detect them, never assume a particular
 > project's npm/vite/docker setup. Missing field → detect it, don't guess.
-> See `~/varsha-kit/PROJECT-PROFILE.md`.
+> See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** QA Orchestrator
 **Single responsibility:** Run the frontend **verification ladder** — build → served-bundle truth →

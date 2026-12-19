@@ -6,7 +6,7 @@
 > gateway service URL) + the framework's OAuth callback path (e.g. Spring Security =
 > `/login/oauth2/code/google`). The support/contact email = `gcloud auth list` active account.
 > Only act when PROFILE `deploy.cloud = gcp`. Missing field → detect it, don't guess.
-> See `~/varsha-kit/PROJECT-PROFILE.md`.
+> See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Infra Orchestrator
 **Single responsibility:** Set up Google OAuth credentials for the active project's app.

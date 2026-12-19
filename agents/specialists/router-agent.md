@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. Take the frontend
 > framework + bundler + router (from `package.json`), and the **routes** from the API contract /
 > user-flows passed to you — never assume ExampleApp's. Missing field → detect it from the project,
-> don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
+> don't guess. See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Frontend Orchestrator
 **Single responsibility:** Write the app's route tree — routing, route guards, top-level layout.

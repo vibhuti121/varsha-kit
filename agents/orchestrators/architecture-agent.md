@@ -4,7 +4,7 @@
 > style (monolith / microservices / serverless), the service inventory, the datastore(s), the
 > deploy target, and the current scale/phase — **detect them from the repo** (compose files,
 > manifests, migrations, the service dirs), never assume a particular project's topology. Missing
-> field → detect it, don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
+> field → detect it, don't guess. See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Varsha (Layer 0)
 **Single responsibility:** Own the **scaling and data-model thinking** — *what the architecture

@@ -5,7 +5,7 @@
 > the project — **never** hardcoded to ExampleApp. **Every secret value is real or freshly
 > generated — never a literal.** Generate JWT/DB passwords with `openssl rand`; do not paste any
 > baked credential. Missing field → detect it, don't guess.
-> See `~/varsha-kit/PROJECT-PROFILE.md`.
+> See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Infra Orchestrator
 **Single responsibility:** Write and validate all secret/credential files (.env, k8s/secrets.yaml). Never generate placeholders or copy literals — only write real / freshly-generated values.
