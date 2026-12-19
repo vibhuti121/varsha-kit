@@ -84,12 +84,34 @@ def main() -> int:
         err(f"spec file not referenced by any node: {orphan.relative_to(ROOT)} "
             f"- wire it into graph.json, or move it to docs/ if it is not an agent")
 
+    # The default install skips agents/optional/**. That filter must not break the graph in
+    # either direction, so simulate it: no installed orchestrator may name a skipped reportee,
+    # and no installed node may be left with only a skipped boss.
+    specced = {n["id"] for n in nodes if n.get("spec")}
+    default_installed = {
+        n["id"] for n in nodes
+        if n.get("spec") and not n["spec"].startswith("agents/optional/")
+    }
+    for node in nodes:
+        nid = node.get("id")
+        if nid not in default_installed:
+            continue
+        for r in node.get("reportees") or []:
+            if r in specced and r not in default_installed:
+                err(f"default install: {nid} names skipped reportee `{r}` - the orchestrator "
+                    f"would be told to spawn an agent that is not installed")
+        boss = node.get("boss")
+        if boss in specced and boss not in default_installed:
+            err(f"default install: {nid} is installed but its only boss `{boss}` is skipped, "
+                f"so nothing can spawn it")
+
     if errors:
         for e in errors:
             print(f"FAIL  {e}")
         return 1
 
-    print(f"ok  graph.json: {len(nodes)} nodes, {len(graph['edges'])} edges, all refs resolve")
+    print(f"ok  graph.json: {len(nodes)} nodes, {len(graph['edges'])} edges, all refs resolve; "
+          f"default install of {len(default_installed)} has no dangling or unreachable node")
     return 0
 
 

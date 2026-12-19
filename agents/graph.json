@@ -152,7 +152,8 @@
         "gcloud-agent",
         "oauth-agent",
         "secrets-agent",
-        "env-validator"
+        "env-validator",
+        "aws-agent"
       ],
       "tools": [
         "Read",
@@ -343,8 +344,7 @@
         "Edit"
       ],
       "trigger": "New hook or WebRTC/media logic change needed",
-      "spec": "agents/optional/realtime/hooks-agent.md",
-      "model": "sonnet"
+      "spec": "agents/specialists/hooks-agent.md"
     },
     {
       "id": "styles-agent",
@@ -553,7 +553,6 @@
         "webrtc-agent",
         "websocket-agent",
         "turn-agent",
-        "aws-agent",
         "roommanager-agent"
       ],
       "tools": [
@@ -624,7 +623,7 @@
       "layer": 2,
       "model": "sonnet",
       "role": "AWS Lightsail/EC2 firewall rules, security groups, port ranges",
-      "boss": "realtime-orchestrator",
+      "boss": "infra-orchestrator",
       "reportees": [],
       "tools": [
         "Read",
@@ -1156,7 +1155,7 @@
       "type": "spawns"
     },
     {
-      "from": "realtime-orchestrator",
+      "from": "infra-orchestrator",
       "to": "aws-agent",
       "type": "spawns"
     },
@@ -1247,7 +1246,7 @@
     }
   ],
   "rules": {
-    "file_writing": "LEAF-WRITER model. A specialist that owns a clean, non-overlapping file slice writes that slice directly (tools include Write+Edit) — no re-transcription through a parent. Read-only agents research / verify / diagnose / decide and return findings (no Write/Edit). Orchestrators coordinate (spawn + integrate) and are read-only by default. Varsha owns cross-cutting / shared files and final integration. The writable leaves: model, controller, config, service, test, migration, sql-writer (backend); router, pages, hooks, styles (frontend); docker, compose, nginx, k8s, caddy (devops); secrets (infra); webrtc, websocket, turn, roommanager (realtime); plus protocol-agent (its own decision/spec doc only).",
+    "file_writing": "LEAF-WRITER model. A specialist that owns a clean, non-overlapping file slice writes that slice directly (tools include Write+Edit) — no re-transcription through a parent. Read-only agents research / verify / diagnose / decide and return findings (no Write/Edit). Orchestrators coordinate (spawn + integrate) and are read-only by default. Varsha owns cross-cutting / shared files and final integration. The writable leaves: model, controller, config, service, test, migration, sql-writer (backend); router, pages, hooks, styles (frontend; hooks writes data hooks always and realtime hooks only when PROFILE realtime: yes); docker, compose, nginx, k8s, caddy (devops); secrets (infra); webrtc, websocket, turn, roommanager (realtime); plus protocol-agent (its own decision/spec doc only).",
     "write_ownership": "Writes belong to whoever owns a clean file slice. In the generic kit the owner is the leaf specialist for that slice (see file_writing); read-only specialists (research-agent, architecture-agent, code-navigator, design-agent, domain-ux-agent, frontend-qa-agent, security-agent, contract-agent, uat-agent, build-agent, network-agent, os-agent, tsc-agent, ops-resolver-agent, and all micro pollers) NEVER write. tsc-agent reports TS errors; the owning frontend leaf fixes them. ops-resolver-agent discovers values; secrets-agent owns .env writes. A project MAY transfer ownership of a domain's writes to a tuned override via .claude/varsha-routing.md (e.g. fe-lead/devops/sysdesign in example-monorepo, each writing within its proven lane). Varsha always owns cross-cutting / shared-file changes (package.json, central types, compose references touched by multiple domains) and final integration.",
     "shared_writer_guard": "service-agent is the only writable leaf with two bosses (backend-orchestrator + problem-solver). To avoid concurrent writes to the same files, problem-solver fixes services THROUGH backend-orchestrator (or escalates to Varsha); it must not spawn service-agent for a write that races a backend-orchestrator write. Shared read-only leaves (build-agent, tsc-agent, network-agent) carry no such risk.",
     "reserved_project_names": [

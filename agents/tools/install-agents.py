@@ -78,11 +78,18 @@ def pick_model(node: dict) -> str:
     return "sonnet"
 
 
-def build_frontmatter(node: dict) -> str:
+def build_frontmatter(node: dict, installed: set | None = None) -> str:
+    """Frontmatter for one node.
+
+    `installed` is the set of node ids this run actually writes. The description must not name a
+    reportee that is being skipped: an orchestrator told to spawn an agent absent from
+    .claude/agents/ just fails at run time. Pass None to mean "everything is installed".
+    """
     nid = node["id"]
     role = node.get("role", "").rstrip(". ")
     trigger = node.get("trigger", "").rstrip(". ")
-    reportees = node.get("reportees", []) or []
+    declared = node.get("reportees", []) or []
+    reportees = [r for r in declared if installed is None or r in installed]
 
     desc = f"{role}. Trigger: {trigger}."
     if reportees:
@@ -132,6 +139,13 @@ def main():
              "Skipped by default: they are dormant unless the PROJECT PROFILE says realtime: yes, "
              "and an unused agent is still prompt weight at selection time.",
     )
+    ap.add_argument(
+        "--prune",
+        action="store_true",
+        help="Delete generated copies left at a path this version no longer uses. Without it, "
+             "stale copies are reported and kept. Only files whose `name:` is a kit agent are "
+             "ever considered - a project's own agents are never touched.",
+    )
     args = ap.parse_args()
 
     target = Path(args.target).expanduser().resolve()
@@ -150,6 +164,20 @@ def main():
             else:
                 keep.append(n)
         nodes = keep
+
+    installed = {n["id"] for n in nodes}
+
+    # Filtering the fleet must not leave a node that nothing can spawn. A node whose only boss is
+    # skipped is installed but unreachable - dead weight at selection time, and a silent gap in the
+    # domain it owns. (A boss with no spec of its own, such as `varsha`, is the root and is fine.)
+    specced = {n["id"] for n in graph["nodes"] if n.get("spec")}
+    unreachable = sorted(
+        n["id"] for n in nodes
+        if (b := n.get("boss")) is not None and b in specced and b not in installed
+    )
+    if unreachable:
+        print(f"WARNING: installed but unreachable - their only boss was skipped: "
+              f"{', '.join(unreachable)}\n")
 
     # within-batch uniqueness
     ids = [n["id"] for n in nodes]
@@ -193,7 +221,7 @@ def main():
         if body.lstrip().startswith("---"):
             print(f"WARNING: SSOT file already has frontmatter (skipped to protect SSOT): {spec_rel}")
             continue
-        content = build_frontmatter(node) + body
+        content = build_frontmatter(node, installed) + body
 
         if not args.dry_run:
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -215,6 +243,35 @@ def main():
               f"{', '.join(sorted(skipped_optional))}")
         print("Pass --with-realtime if the project has a realtime surface "
               "(coturn, socket.io, RTCPeerConnection, a signaling or videocall service).")
+
+    # A spec that moved between versions leaves its old generated copy behind, still carrying
+    # valid frontmatter and still spawnable. Re-running cannot overwrite what it no longer writes,
+    # so find those by `name:` and report them. Only kit agents are candidates; a project's own
+    # agents (fe-lead, codebase-explorer, ...) are never considered.
+    kit_ids = {n["id"] for n in graph["nodes"] if n.get("spec")}
+    expected = {
+        (dest_root / Path(n["spec"]).relative_to("agents")).resolve()
+        for n in graph["nodes"] if n.get("spec")
+    }
+    stale = []
+    if dest_root.is_dir():
+        for f in sorted(dest_root.rglob("*.md")):
+            if f.resolve() in expected:
+                continue
+            m = re.search(r"^name:\s*(.+)$", f.read_text(errors="ignore")[:2000], re.MULTILINE)
+            if m and m.group(1).strip() in kit_ids:
+                stale.append(f)
+    if stale:
+        rel = [str(f.relative_to(dest_root)) for f in stale]
+        if args.prune and not args.dry_run:
+            for f in stale:
+                f.unlink()
+            print(f"PRUNED {len(stale)} stale generated copy(ies): {', '.join(rel)}\n")
+        else:
+            print(f"WARNING: {len(stale)} stale generated copy(ies) from an older kit version are "
+                  f"still spawnable at paths this version does not write:\n"
+                  f"         {', '.join(rel)}\n"
+                  f"         Re-run with --prune to delete them.\n")
 
     action = "WOULD WRITE" if args.dry_run else "WROTE"
     print(f"\n{action} {len(rows) if args.dry_run else written} agents -> {dest_root}")

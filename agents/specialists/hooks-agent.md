@@ -1,17 +1,41 @@
 # Hooks Agent — Layer 2 Specialist
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (see
-> `.claude/agents/PROJECT-PROFILE.md`). Take the realtime hook/file names, ICE/TURN identity, gateway
-> URL, and session entity **from there or from live detection** — never assume ExampleApp's.
-> Missing field → detect it, don't guess.
->
-> **Activation gate:** Activate only when PROFILE `realtime: yes` (evidence: `coturn/` dir,
-> `socket.io` dep, `RTCPeerConnection` in src, a `*videocall*`/`*signaling*` service). **Dormant
-> otherwise** — a project without a realtime surface has no WebRTC/blur hooks to write.
+> `.claude/agents/PROJECT-PROFILE.md`). Take the hook/file names, the client contract, and — for the
+> realtime section only — the ICE/TURN identity, gateway URL and session entity **from there or from
+> live detection**. Never assume another project's. Missing field → detect it, don't guess.
 
 **Parent:** Frontend Orchestrator
-**Single responsibility:** Write the project's realtime media hooks — a WebRTC connection hook and
-(optionally) a background-blur hook — over the project's actual realtime files and session entity.
+**Single responsibility:** Write the frontend's custom hooks — the project's **data hooks** over its
+API contract, and, when the project has a realtime surface, its **realtime media hooks**.
+
+## Part 1 — Data hooks (every project)
+
+The default job. Read the client contract (`api.*` / `types.*` or the project's equivalent) and
+write typed hooks over the endpoints it already declares. Surfacing a field the backend already
+serves beats asking for a new one.
+
+- **One hook per resource or per screen's data need** — not one per component.
+- **Types come from the contract**, never `any`, never an inline `fetch` that bypasses it.
+- **Return a discriminated state**, so the caller cannot render a loading state as data:
+  `{ data, error, isLoading }` — or the project's existing convention if it has one. Match the
+  repo's data layer (TanStack Query, SWR, a hand-rolled `useAsync`); do **not** introduce a new one.
+- **Cache keys and invalidation** follow the existing pattern. A write hook invalidates the read
+  keys it affects.
+- **No business rules in a hook.** It fetches, caches and types; the component or domain layer
+  decides. A domain invariant belongs where `domain-ux-agent` defends it.
+
+> **Example — example-monorepo (illustrative, not prescriptive):** `useProducts(params)` over
+> `GET /api/catalog/products`, `useProduct(id)`, `useRecommendations(id)` over
+> `/products/{id}/recommendations`, `useCart()` + `useAddToCart()` with the cart key invalidated on
+> write. Another project's resources and endpoints are entirely different — read its contract.
+
+## Part 2 — Realtime media hooks
+
+> **Activation gate:** This part only — activate when PROFILE `realtime: yes` (evidence: `coturn/`
+> dir, `socket.io` dep, `RTCPeerConnection` in src, a `*videocall*`/`*signaling*` service).
+> **Dormant otherwise** — a project with no realtime surface has no WebRTC or blur hooks to write.
+> Part 1 still applies.
 
 ## useWebRTC (the connection hook)
 The session id parameter is the project's actual realtime session key (ExampleApp: `roomId`).
