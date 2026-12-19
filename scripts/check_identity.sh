@@ -35,11 +35,14 @@ for term in "${banned[@]}"; do
   fi
 done
 
-# The maintainer's name may appear only in the licence files.
+# The maintainer's handle may appear only in the licence files and in the repo's own
+# canonical URL (github.com/<owner>/varsha-kit), which the install instructions need.
 name_hits=$(grep -rni --exclude-dir=.git --exclude-dir=__pycache__ \
-              --exclude=LICENSE --exclude=NOTICE --exclude="$self" -e 'vibhuti' . || true)
+              --exclude=LICENSE --exclude=NOTICE --exclude="$self" -e 'vibhuti' . \
+            | grep -vE 'github\.com/vibhuti121/varsha-kit' \
+            || true)
 if [ -n "$name_hits" ]; then
-  fail "maintainer name outside LICENSE/NOTICE:"
+  fail "maintainer name outside LICENSE/NOTICE and the repo URL:"
   echo "$name_hits" | sed 's/^/        /'
 fi
 

@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. The protocol catalogue
 > below is stack-agnostic and stays as-is — when you reference "the existing stack" or "the signaling
 > service", take the actual services + stack from the PROFILE, not ExampleApp's. Missing field →
-> detect it from the project, don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
+> detect it from the project, don't guess. See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Varsha (Layer 0) — reports directly
 **Single responsibility:** Choose the best communication protocol for any inter-service or external integration problem. Document it. Create specs.

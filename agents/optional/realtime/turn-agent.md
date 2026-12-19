@@ -1,7 +1,7 @@
 # TURN Agent — Layer 2 Specialist
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (see
-> `~/varsha-kit/PROJECT-PROFILE.md`). Take the public/private IP, TURN realm, TURN secret, cloud
+> `.claude/agents/PROJECT-PROFILE.md`). Take the public/private IP, TURN realm, TURN secret, cloud
 > provider, instance name, and region **from the project's `.env` / compose / infra config** —
 > never assume ExampleApp's. Missing field → detect it, don't guess.
 >

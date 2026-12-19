@@ -23,6 +23,7 @@ Or individually:
 ```bash
 python3 -m py_compile agents/tools/install-agents.py
 python3 -c "import json; json.load(open('agents/graph.json'))"
+python3 scripts/check_links.py
 bash scripts/check_identity.sh
 shellcheck hooks/*.sh scripts/*.sh
 python3 agents/tools/install-agents.py /tmp/scratch-repo --dry-run

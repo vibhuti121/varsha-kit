@@ -1,7 +1,7 @@
 # WebSocket Agent — Layer 2 Specialist
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (see
-> `~/varsha-kit/PROJECT-PROFILE.md`). Take the signaling-service path, WebRTC-hook path, and
+> `.claude/agents/PROJECT-PROFILE.md`). Take the signaling-service path, WebRTC-hook path, and
 > session entity **from there or from live detection** — never assume ExampleApp's. Missing field →
 > detect it, don't guess.
 >

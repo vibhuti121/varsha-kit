@@ -1,7 +1,7 @@
 # RoomManager Agent — Layer 3 Micro-Specialist
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (see
-> `~/varsha-kit/PROJECT-PROFILE.md`). Take the signaling-service path, the live-session module name,
+> `.claude/agents/PROJECT-PROFILE.md`). Take the signaling-service path, the live-session module name,
 > and the session entity (ExampleApp: `Room`/`roomId`) **from there or from live detection** —
 > never assume ExampleApp's. Missing field → detect it, don't guess.
 >

@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** This lifecycle stage reads the `PROJECT PROFILE` from the run ledger.
 > Services, stacks, ports, entities, and deploy identity come from there (or live detection) —
-> never assume ExampleApp's. See `~/varsha-kit/PROJECT-PROFILE.md`.
+> never assume ExampleApp's. See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Layer:** 1 (Orchestrator)
 **Triggered by:** Requirements phase completing specs/requirements.md

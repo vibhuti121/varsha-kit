@@ -1,7 +1,7 @@
 # Build Agent — Layer 2 Specialist
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
-> Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take the service names, their detected
+> Varsha at Step 0 — see `.claude/agents/PROJECT-PROFILE.md`). Take the service names, their detected
 > stacks, and the directory layout **from there** — never assume ExampleApp's service set or build
 > order. Run the build command that matches each service's detected stack. If a needed field is
 > missing, detect it from the project and note the gap; don't guess.

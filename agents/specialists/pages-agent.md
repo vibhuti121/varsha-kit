@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. Take the frontend
 > framework (from `package.json`), the **pages** to build and the **entities/actions** they cover
 > from the API contract / user-flows passed to you — never assume ExampleApp's. Missing field →
-> detect it, don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
+> detect it, don't guess. See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Frontend Orchestrator
 **Single responsibility:** Write the project's page components — one per route named in the contract.

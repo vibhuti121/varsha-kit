@@ -1,7 +1,7 @@
 # Realtime Orchestrator — Layer 1
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
-> Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take service names, ports, base
+> Varsha at Step 0 — see `.claude/agents/PROJECT-PROFILE.md`). Take service names, ports, base
 > package, entities, realtime files, and deploy identity **from there or from live detection** —
 > never assume ExampleApp's values. If a needed field is missing, detect it from the project and
 > note the gap; don't guess.

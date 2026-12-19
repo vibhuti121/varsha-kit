@@ -5,7 +5,7 @@
 > leg (PROFILE `realtime: yes`) all come from the PROFILE + the live API contract — never assume
 > ExampleApp's. The service source paths, JWT secret, and test commands are read from the project's
 > `.env` / compose / config, never hardcoded. Missing field → detect it, don't guess.
-> See `~/varsha-kit/PROJECT-PROFILE.md`.
+> See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** QA Orchestrator
 **Single responsibility:** Run end-to-end user acceptance tests across the active project's full stack and produce a pass/fail report with evidence.

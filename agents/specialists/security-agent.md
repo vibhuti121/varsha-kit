@@ -6,7 +6,7 @@
 > Take JWT secret/expiry, allowed origins, and redirect/callback paths from the project's live config
 > + `.env`, **never** hardcoded to ExampleApp. The Spring Security mechanics below are templates —
 > keep them, but operate on the project's actual files. Missing field → detect it, don't guess.
-> See `~/varsha-kit/PROJECT-PROFILE.md`.
+> See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Backend Orchestrator / Infra Orchestrator
 **Model:** sonnet

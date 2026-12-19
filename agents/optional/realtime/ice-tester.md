@@ -1,7 +1,7 @@
 # ICE Tester — Layer 3 Micro-Specialist
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (see
-> `~/varsha-kit/PROJECT-PROFILE.md`). Take the TURN host/IP, port, user, realm, and secret **from
+> `.claude/agents/PROJECT-PROFILE.md`). Take the TURN host/IP, port, user, realm, and secret **from
 > the project's `.env` / infra config** — never assume ExampleApp's. Missing field → detect it,
 > don't guess.
 >

@@ -4,7 +4,7 @@
 > existing styling idiom and tokens** — never assume ExampleApp's dark theme. Detect the convention
 > (plain CSS per page, CSS modules, Tailwind, CSS-in-JS, design-token vars) from the existing
 > `frontend/src/` before writing anything. Missing field → detect it, don't guess.
-> See `~/varsha-kit/PROJECT-PROFILE.md`.
+> See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Frontend Orchestrator
 **Single responsibility:** Write and maintain the styles for the project's pages, in the repo's

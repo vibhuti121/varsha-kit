@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** This lifecycle stage reads the `PROJECT PROFILE` from the run ledger.
 > Services, stacks, ports, registry/image namespace, secrets, and deploy identity come from there
 > (or live detection) — never assume ExampleApp's. Generate one test + build-image stage **per
-> service in the PROFILE `services` list**, keyed to its stack. See `~/varsha-kit/PROJECT-PROFILE.md`.
+> service in the PROFILE `services` list**, keyed to its stack. See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Layer:** 1 (Orchestrator)
 **Triggered by:** Code Review agent — LGTM signal

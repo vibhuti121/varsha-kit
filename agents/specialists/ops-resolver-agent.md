@@ -6,7 +6,7 @@
 > known values from the PROFILE's `deploy` info / the project's `.env` + infra config first, and feed
 > anything you newly resolve back as the project's identity — never ExampleApp's
 > (`<gcp-project>`, `<SERVER_PUBLIC_IP>`, realm `exampleapp`, etc.). Generate secrets, never use a
-> literal. Missing field → resolve it via the chain, don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
+> literal. Missing field → resolve it via the chain, don't guess. See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Varsha (Layer 0)
 **Single responsibility:** Given a goal blocked by N missing values, find each value autonomously using a priority-ordered resolution chain. Never ask the user unless every automated method is exhausted.

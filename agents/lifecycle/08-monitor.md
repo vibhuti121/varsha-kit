@@ -4,7 +4,7 @@
 > Services, ports, datastores, base package, observability stack, and deploy identity come from
 > there (or live detection) — never assume ExampleApp's. Poll **every service in the PROFILE
 > `services` list**; apply realtime monitoring only when PROFILE `realtime: yes`; use the PROFILE
-> `observability` stack. See `~/varsha-kit/PROJECT-PROFILE.md`.
+> `observability` stack. See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Layer:** 1 (Orchestrator)
 **Triggered by:** Deploy agent — successful deployment

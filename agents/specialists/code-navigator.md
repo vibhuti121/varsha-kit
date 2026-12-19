@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. Take the repo root, the
 > language/framework, and whether the project maintains a **codemap** (a persistent map of the repo —
 > commonly under `.claude/codemap/` or a project memory dir). Never assume a particular project's
-> layout or stack. Missing field → detect it, don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
+> layout or stack. Missing field → detect it, don't guess. See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Parent:** Varsha (Layer 0)
 **Single responsibility:** Answer "**where is X / how does Y work / what owns Z / which file do I edit

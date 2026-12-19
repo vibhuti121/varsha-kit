@@ -4,7 +4,7 @@
 > Services, stacks, ports, entities, base package, and deploy identity come from there (or live
 > detection) — never assume ExampleApp's. Spawn one backend/frontend/realtime sub-tree **per
 > service in the PROFILE `services` list**, in that service's detected stack. See
-> `~/varsha-kit/PROJECT-PROFILE.md`.
+> `.claude/agents/PROJECT-PROFILE.md`.
 
 **Layer:** 1 (Orchestrator)
 **Triggered by:** Architecture phase completing specs/architecture.md + specs/api-contracts.md

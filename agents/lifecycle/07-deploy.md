@@ -4,7 +4,7 @@
 > Services, ports, registry/image namespace, k8s namespace, deploy host, IP/domain, and cloud
 > target come from there (or live detection: `.env` / infra config / `gcloud`/`aws` config) —
 > never assume ExampleApp's. Health-check **every service in the PROFILE `services` list**.
-> See `~/varsha-kit/PROJECT-PROFILE.md`.
+> See `.claude/agents/PROJECT-PROFILE.md`.
 
 **Layer:** 1 (Orchestrator)
 **Triggered by:** CI/CD agent — images pushed to registry
