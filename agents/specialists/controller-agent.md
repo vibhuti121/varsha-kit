@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
 > Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take the target service name, its
 > detected stack, the base package, and the **routes/methods/bodies from the API contract** —
-> never assume FamilyCall's `/api/rooms` or `X-User-Id`. If a needed field is missing, detect it from
+> never assume ExampleApp's `/api/rooms` or `X-User-Id`. If a needed field is missing, detect it from
 > the project and note the gap; don't guess.
 
 **Parent:** Backend Orchestrator
@@ -20,7 +20,7 @@ Pick the transport template by the PROFILE's stack. **If JVM/Spring** → `@Rest
 **If Node** → Express routers / NestJS controllers (same rules: thin, delegate to service, typed
 status). **Otherwise** detect the idiom (Python: FastAPI router; Go: an http handler) and mirror.
 Fill route paths, bodies and identity-header names from the contract — the examples below are
-FamilyCall's.
+ExampleApp's.
 
 ## Rules
 
@@ -106,10 +106,10 @@ Files written:
 For Node / other stacks, write the equivalent controller/route files in the project's layout
 (e.g. `src/routes/*.ts`).
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> The `RoomController` template above is baked for FamilyCall's room-service:
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> The `RoomController` template above is baked for ExampleApp's room-service:
 > `POST /api/rooms {name}` → 201 `Room`, `GET /api/rooms/{roomId}` → `Room`|404, identity injected
-> by the gateway via the `X-User-Id` header. For another project (e.g. quick-ecommerce) the same
+> by the gateway via the `X-User-Id` header. For another project (e.g. example-monorepo) the same
 > thin-controller shape holds for `POST /api/cart`, `GET /api/orders/{id}`, etc. — read the actual
 > routes, request bodies, and the gateway's identity-header name from the contract + PROFILE.
 

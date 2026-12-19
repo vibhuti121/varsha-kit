@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
 > Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take the target service name, its
 > datastore (from PROFILE `datastores`), and the **table/collection + entity from the API
-> contract** — never assume FamilyCall's `users`/`rooms` or its two-service set. If a needed field is
+> contract** — never assume ExampleApp's `users`/`rooms` or its two-service set. If a needed field is
 > missing, detect it from the project and note the gap; don't guess.
 
 **Parent:** Backend Orchestrator
@@ -35,7 +35,7 @@ PROFILE):
 
 ## Migration Templates
 The DDL below targets the table/columns named in the contract. The concrete `users` / `sessions`
-table names are the FamilyCall example — substitute the project's table + column names.
+table names are the ExampleApp example — substitute the project's table + column names.
 
 ### Add column (safe)
 ```sql
@@ -64,7 +64,7 @@ CREATE TABLE sessions (
 
 ## Document-store Changes (e.g. MongoDB)
 A document store has no schema migration tool — use application-level migration. The `Room` /
-`maxParticipants` names below are FamilyCall's; substitute the project's collection/document type.
+`maxParticipants` names below are ExampleApp's; substitute the project's collection/document type.
 ```java
 @Component
 public class RoomMigration implements CommandLineRunner {
@@ -87,9 +87,9 @@ files_changed: [absolute paths to migration files]
 data: { migration_version: string, tables_affected: string[] }
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> The templates were baked for FamilyCall's two stores: auth-service (Postgres) → Flyway `V*.sql`
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> The templates were baked for ExampleApp's two stores: auth-service (Postgres) → Flyway `V*.sql`
 > against `users` / `sessions`; room-service (MongoDB) → a `CommandLineRunner` back-filling
-> `maxParticipants` on `Room` documents. For another project (e.g. quick-ecommerce) the same Flyway
+> `maxParticipants` on `Room` documents. For another project (e.g. example-monorepo) the same Flyway
 > + app-level patterns apply to that project's tables/collections (`products`, `orders`, `carts`,
 > …) — read the table/collection + entity from the contract + PROFILE, not from this block.

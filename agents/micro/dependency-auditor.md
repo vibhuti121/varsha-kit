@@ -4,7 +4,7 @@
 **Model:** haiku
 **Single responsibility:** Run security audits on all package manifests and report high/critical vulnerabilities.
 
-> **Step 0:** Read the PROJECT PROFILE; enumerate the services + their stacks from there (never assume FamilyCall's set). Audit each service by its detected manifest — never a hardcoded service list.
+> **Step 0:** Read the PROJECT PROFILE; enumerate the services + their stacks from there (never assume ExampleApp's set). Audit each service by its detected manifest — never a hardcoded service list.
 
 ## Services to Audit
 Discover, don't hardcode. For each service in the PROFILE, pick the audit by its stack:
@@ -24,7 +24,7 @@ cd <node-service-dir> && npm audit --audit-level=high 2>&1 | tail -20
 cd <jvm-service-dir> && mvn versions:display-dependency-updates -q 2>&1 | grep "\->" | head -20
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > frontend/          → npm audit
 > signaling-service/ → npm audit

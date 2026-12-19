@@ -4,12 +4,12 @@
 **Model:** haiku
 **Single responsibility:** Verify that required ports are open and reachable on the server.
 
-> **Step 0:** Read the PROJECT PROFILE; take the host (public IP / domain) and the required ports from there (the project's compose `ports:` + edge config; TURN ports only if `realtime: yes`) — never assume FamilyCall's IP or that TURN is in play.
+> **Step 0:** Read the PROJECT PROFILE; take the host (public IP / domain) and the required ports from there (the project's compose `ports:` + edge config; TURN ports only if `realtime: yes`) — never assume ExampleApp's IP or that TURN is in play.
 
 ## Required Ports
 Derive from the PROFILE: the edge ports the project exposes (e.g. HTTP/HTTPS from the compose/edge config), plus the TURN/relay ports **only if** `realtime: yes`.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > 80    TCP  — HTTP (Caddy redirect)
 > 443   TCP  — HTTPS

@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. **Enumerate the services,
 > their ports, and datastores from the PROFILE + the project's `docker-compose*.yml`** — do not assume
-> FamilyCall's service set. Deploy-identity values (network name, public IP, domain, secrets) come from
+> ExampleApp's service set. Deploy-identity values (network name, public IP, domain, secrets) come from
 > the project's `.env` / compose / infra config, never hardcoded. Use `${VAR}` / `${VAR:-default}` for
 > every secret and identity value; never write a literal credential.
 
@@ -15,7 +15,7 @@ Construct `service → image/build dir → port → depends_on` from the PROFILE
 stored map; projects differ. For each service the PROFILE lists, emit a compose entry using the
 template shape below, guarded by the service's detected stack.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > | Service | Image | Port | Depends On |
 > |---------|-------|------|-----------|
 > | postgres | postgres:15-alpine | 5432 | — |
@@ -26,7 +26,7 @@ template shape below, guarded by the service's detected stack.
 > | gateway | build: ./gateway | 8080 | auth-service, room-service, signaling-service |
 > | frontend | build: ./frontend | 80 | gateway |
 >
-> **quick-ecommerce** instead enumerates `auth/catalog/cart/inventory/payment/order/videocall/
+> **example-monorepo** instead enumerates `auth/catalog/cart/inventory/payment/order/videocall/
 > signaling/gateway/frontend/admin-app` + `redis/minio/opensearch` from its own compose.
 
 ## Compose template (per service / datastore)
@@ -36,8 +36,8 @@ PROFILE lists**, substituting that service's real name, port, datastore, and env
 a stack not shown (Go, Python/FastAPI), keep the same structure (build dir, port, env_file, healthcheck,
 network) and adapt the image/command.
 
-> **Example — FamilyCall (illustrative, not prescriptive):** the YAML below is a *concrete sample* of
-> the template shape, named with FamilyCall's services/ports/datastores. Read it for the per-entry
+> **Example — ExampleApp (illustrative, not prescriptive):** the YAML below is a *concrete sample* of
+> the template shape, named with ExampleApp's services/ports/datastores. Read it for the per-entry
 > structure (healthcheck, `depends_on: condition: service_healthy`, volumes, env via `${VAR}`), then
 > generate one entry per service/datastore **your** PROFILE lists — never copy these names verbatim.
 
@@ -180,7 +180,7 @@ test: ["CMD-SHELL", "curl -f http://localhost:8081/health || exit 1"]
 ### Network Separation
 - Use the project's named network(s). Read an existing network name from the project's compose if one
   is defined; otherwise create named networks (the example uses `backend` / `frontend`).
-  > **Example — FamilyCall (illustrative, not prescriptive):** the stack runs on the `varsha-net`
+  > **Example — ExampleApp (illustrative, not prescriptive):** the stack runs on the `varsha-net`
   > network. Your project's network name comes from its compose / infra config, not from here.
 - backend network: all services that talk to each other
 - frontend network: gateway + frontend (the edge-facing services) only
@@ -188,7 +188,7 @@ test: ["CMD-SHELL", "curl -f http://localhost:8081/health || exit 1"]
 
 ### env_file vs environment
 - `env_file: .env` — secrets, read via `${VAR}`; never write a literal credential.
-  > **Example — FamilyCall (illustrative, not prescriptive):** its secrets are `GOOGLE_CLIENT_ID`,
+  > **Example — ExampleApp (illustrative, not prescriptive):** its secrets are `GOOGLE_CLIENT_ID`,
   > `JWT_SECRET`, `GOOGLE_CLIENT_SECRET`. Your project's secret keys come from its `.env.example`.
 - `environment:` block — service-internal config that overrides `.env` (DB URLs, service URLs)
 

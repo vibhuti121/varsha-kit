@@ -58,7 +58,7 @@ phase:    1 = docker-compose | 2 = kubernetes
 Build it at run time from the PROFILE + compose — `service → port → datastore → healthcheck`. Do not
 rely on a stored map; projects differ.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > auth-service     8081  postgres  spring actuator /health
 > room-service     8082  mongodb   spring actuator /health
@@ -68,7 +68,7 @@ rely on a stored map; projects differ.
 > postgres 5432 · pg_isready -U postgres      mongodb 27017 · mongosh ping
 > network: varsha-net
 > ```
-> **quick-ecommerce** adds `catalog/cart/inventory/payment/order/videocall/admin-app` + `redis/minio/
+> **example-monorepo** adds `catalog/cart/inventory/payment/order/videocall/admin-app` + `redis/minio/
 > opensearch` + a prometheus/grafana/ELK stack — all enumerated from its compose, not from here.
 
 ## Output

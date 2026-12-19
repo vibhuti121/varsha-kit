@@ -3,11 +3,11 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. The service you build,
 > its **stack**, build tool, and exposed **port** come from the PROFILE's `services` list (detected
 > from `docker-compose*.yml` + the service's manifest), never from a baked service name. Pick the
-> template below by the *detected stack*, not by a fixed FamilyCall service mapping.
+> template below by the *detected stack*, not by a fixed ExampleApp service mapping.
 
 **Parent:** DevOps Orchestrator
 **Single responsibility:** Write a multi-stage Dockerfile for **one service named in the task** — of
-whatever stack the PROFILE reports for it. Do not assume the service is one of FamilyCall's.
+whatever stack the PROFILE reports for it. Do not assume the service is one of ExampleApp's.
 
 ## Templates by detected stack
 Choose the block matching the service's detected stack. Substitute `<PORT>` with the port from the
@@ -48,7 +48,7 @@ COPY --from=builder /app/dist ./dist
 EXPOSE <PORT>
 CMD ["node", "dist/index.js"]
 ```
-> **Example — FamilyCall (illustrative, not prescriptive):** its `signaling-service` is the Node/TS
+> **Example — ExampleApp (illustrative, not prescriptive):** its `signaling-service` is the Node/TS
 > service and exposes `3001`. Your project's Node service name and port come from the PROFILE.
 
 ### Detected stack = SPA (React / Vue / …)

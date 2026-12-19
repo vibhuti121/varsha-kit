@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (see
 > `~/varsha-kit/PROJECT-PROFILE.md`). Take the public/private IP, TURN realm, TURN secret, cloud
 > provider, instance name, and region **from the project's `.env` / compose / infra config** —
-> never assume FamilyCall's. Missing field → detect it, don't guess.
+> never assume ExampleApp's. Missing field → detect it, don't guess.
 >
 > **Activation gate:** Activate only when PROFILE `realtime: yes` (evidence: `coturn/` dir,
 > `socket.io` dep, `RTCPeerConnection` in src, a `*videocall*`/`*signaling*` service). **Dormant
@@ -47,8 +47,8 @@ no-tls
 no-dtls
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> `user=familycall:<TURN_SECRET>`, `realm=familycall`, `external-ip=<SERVER_PUBLIC_IP>/<SERVER_PRIVATE_IP>`.
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> `user=exampleapp:<TURN_SECRET>`, `realm=exampleapp`, `external-ip=<SERVER_PUBLIC_IP>/<SERVER_PRIVATE_IP>`.
 > For another project these are its own `${TURN_REALM}`, generated secret, and detected IPs.
 
 ## Firewall Ports Required
@@ -71,8 +71,8 @@ aws lightsail open-instance-public-ports \
   --port-info fromPort=49152,toPort=65535,protocol=UDP
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> `--instance-name FAMILYCALL` in region `ap-south-1`. Read your project's instance name and region
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> `--instance-name EXAMPLEAPP` in region `ap-south-1`. Read your project's instance name and region
 > from its infra config.
 
 ## Verification

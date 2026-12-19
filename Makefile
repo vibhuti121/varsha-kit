@@ -1,6 +1,6 @@
 .PHONY: check graph specs identity hooks installer secrets clean
 
-check: graph specs hooks installer
+check: graph specs identity hooks installer
 	@echo "all checks passed"
 
 graph:
@@ -10,8 +10,11 @@ specs:
 	python3 -m py_compile agents/tools/install-agents.py
 	python3 scripts/check_specs.py
 
+identity:
+	bash scripts/check_identity.sh
+
 hooks:
-	shellcheck hooks/*.sh
+	shellcheck hooks/*.sh scripts/*.sh
 
 installer:
 	@mkdir -p /tmp/varsha-kit-scratch

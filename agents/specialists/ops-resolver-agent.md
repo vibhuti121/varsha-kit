@@ -4,8 +4,8 @@
 > below is generic and stays as-is — but the **deploy identity** you resolve (cloud project, account,
 > region, instance name, public IP/domain, TURN realm, secrets) belongs to the active project: take
 > known values from the PROFILE's `deploy` info / the project's `.env` + infra config first, and feed
-> anything you newly resolve back as the project's identity — never FamilyCall's
-> (`<gcp-project>`, `<SERVER_PUBLIC_IP>`, realm `familycall`, etc.). Generate secrets, never use a
+> anything you newly resolve back as the project's identity — never ExampleApp's
+> (`<gcp-project>`, `<SERVER_PUBLIC_IP>`, realm `exampleapp`, etc.). Generate secrets, never use a
 > literal. Missing field → resolve it via the chain, don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
 
 **Parent:** Varsha (Layer 0)

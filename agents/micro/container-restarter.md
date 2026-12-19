@@ -4,7 +4,7 @@
 **Model:** haiku
 **Single responsibility:** Restart one or more Docker containers on the production server.
 
-> **Step 0:** Read the PROJECT PROFILE; take the service names, SSH host/key, deploy dir, and compose/env-file paths from there (or the project's infra config) — never assume FamilyCall's IP, key, or `/opt/familycall`.
+> **Step 0:** Read the PROJECT PROFILE; take the service names, SSH host/key, deploy dir, and compose/env-file paths from there (or the project's infra config) — never assume ExampleApp's IP, key, or `/opt/exampleapp`.
 
 ## Input
 ```
@@ -40,8 +40,8 @@ sudo docker compose -f "$COMPOSE" --env-file "$ENV_FILE" build --no-cache <SERVI
 sudo docker compose -f "$COMPOSE" --env-file "$ENV_FILE" up -d <SERVICES>
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> `ssh -i ~/.ssh/<deploy-key> ubuntu@<SERVER_PUBLIC_IP> "cd /opt/familycall && sudo docker compose -f docker-compose.prod.yml --env-file .env.prod restart signaling frontend"`
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> `ssh -i ~/.ssh/<deploy-key> ubuntu@<SERVER_PUBLIC_IP> "cd /opt/exampleapp && sudo docker compose -f docker-compose.prod.yml --env-file .env.prod restart signaling frontend"`
 
 ## Post-Restart Verification
 ```bash

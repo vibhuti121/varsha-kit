@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. Take the frontend
 > service name, port, framework, and the routes/entities **from the API contract + PROFILE** — never
-> assume FamilyCall's. If the project has no frontend service, this orchestrator stays dormant.
+> assume ExampleApp's. If the project has no frontend service, this orchestrator stays dormant.
 
 ## Responsibility
 Build and maintain the project's frontend(s). Routes, pages, hooks, styles. (A project may have more
@@ -62,7 +62,7 @@ repos instead of being re-learned each time. When a build proves a new pattern w
 - **Runs:** the project's typecheck (`npx tsc --noEmit` for TS; skip for plain JS)
 - **Output:** "clean" or fixes type errors and re-reports
 
-## Output — shape from the project, not from FamilyCall
+## Output — shape from the project, not from ExampleApp
 Read the existing `frontend/src/` layout and extend it in place. Typical React/Vite shape:
 ```
 frontend/src/{App, main, config (gateway URL from env), index.css, pages/, hooks/, <auth helper>}
@@ -75,9 +75,9 @@ name, e.g. `VITE_GATEWAY_URL`); default to `http://localhost:8080` only if the r
 - The socket/realtime path (if any) is proxied by the gateway — confirm from gateway config.
 - `import type { X }` is required for all TS interfaces in Vite-bundled code.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > TypeScript strict + Vite + react-router-dom v7; flow `login → home → create/join room → video call`;
 > `VITE_GATEWAY_URL` (default `http://localhost:8080`); socket.io at `/socket.io` proxied to
 > signaling-service; pages `Login/AuthCallback/Home/Room`; hooks `useWebRTC.ts` (RTCPeerConnection
 > lifecycle) + `useBackgroundBlur.ts` (MediaPipe, dark theme `#0f0f0f`/`#4a9eff`). For
-> **quick-ecommerce** the flows/pages are catalogue/cart/checkout/admin instead — take them from the contract.
+> **example-monorepo** the flows/pages are catalogue/cart/checkout/admin instead — take them from the contract.

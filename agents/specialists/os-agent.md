@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. The diagnostic commands
 > below are generic and stay as-is — but any concrete **service name, port, or process pattern** you
-> plug into them comes from the PROFILE + live detection, never FamilyCall's. Missing field → detect
+> plug into them comes from the PROFILE + live detection, never ExampleApp's. Missing field → detect
 > it from the project, don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
 
 **Parent:** Problem Solver Orchestrator
@@ -98,7 +98,7 @@ lsof -i :<PORT>           # find what's on the port
 lsof -ti :<PORT> | xargs kill -9
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):** the signaling service ran on `3001`, so
+> **Example — ExampleApp (illustrative, not prescriptive):** the signaling service ran on `3001`, so
 > the conflict was cleared with `lsof -ti :3001 | xargs kill -9`.
 
 ## Output Format
@@ -112,5 +112,5 @@ OS Evidence:
   docker_daemon: NOT running
   backend_error: VZErrorDomain Code=9 (stale — Rosetta now installed)
   stale_processes: com.docker.backend PIDs [77670, 77701]
-  port_<PORT>: process npm PID 88123     # e.g. port_3001 in the FamilyCall example
+  port_<PORT>: process npm PID 88123     # e.g. port_3001 in the ExampleApp example
 ```

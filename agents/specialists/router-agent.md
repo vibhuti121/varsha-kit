@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. Take the frontend
 > framework + bundler + router (from `package.json`), and the **routes** from the API contract /
-> user-flows passed to you — never assume FamilyCall's. Missing field → detect it from the project,
+> user-flows passed to you — never assume ExampleApp's. Missing field → detect it from the project,
 > don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
 
 **Parent:** Frontend Orchestrator
@@ -100,7 +100,7 @@ export default function App() {
 }
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > A React + Vite + react-router-dom v7 project with the route map:
 > ```
 > /login              → <Login />           public
@@ -110,7 +110,7 @@ export default function App() {
 > *                   → redirect to /       catch-all
 > ```
 > Here the entities are `User`/`Room` and the protected detail route is the video-call room. For
-> **quick-ecommerce** the routes would instead be e.g. `/catalogue`, `/product/:id`, `/cart`,
+> **example-monorepo** the routes would instead be e.g. `/catalogue`, `/product/:id`, `/cart`,
 > `/checkout`, `/admin` over `Product`/`Cart`/`Order` — take them from that project's contract.
 
 ## Output

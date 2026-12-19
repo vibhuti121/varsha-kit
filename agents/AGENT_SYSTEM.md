@@ -5,8 +5,8 @@
 > realtime yes/no, deploy target) into the run ledger — see `PROJECT-PROFILE.md`. Every orchestrator
 > and specialist reads that profile and takes service names, ports, entities, routes, and deploy
 > identity **from there or by detection** — never from hardcoded values. The tech templates
-> (Spring/Vite/Node/Docker) are kept and guarded by detected stack. Concrete FamilyCall details below
-> are **illustrative examples**, not requirements — `> **Example — FamilyCall …**` marks them.
+> (Spring/Vite/Node/Docker) are kept and guarded by detected stack. Concrete ExampleApp details below
+> are **illustrative examples**, not requirements — `> **Example — ExampleApp …**` marks them.
 
 ## Architecture — 4-Layer Hierarchy
 
@@ -96,7 +96,7 @@ Frontend Orchestrator
 ├── Hooks Agent      → API/data hooks (+ realtime hooks when PROFILE realtime: yes)
 └── Styles Agent     → CSS per page + global theme
 ```
-> **Example — FamilyCall (illustrative, not prescriptive):** flows `login → room → call`; pages
+> **Example — ExampleApp (illustrative, not prescriptive):** flows `login → room → call`; pages
 > `Login, Home, Room`; hooks `useWebRTC, useBackgroundBlur`. A storefront would instead have
 > `Catalog/Cart/Checkout` pages and `useCart`/API hooks — all derived from its contract.
 
@@ -275,7 +275,7 @@ interface AgentOutput {
 
 ## Lifecycle of a Complete Feature
 
-> **Example — FamilyCall (illustrative, not prescriptive):** the walkthrough below traces one feature
+> **Example — ExampleApp (illustrative, not prescriptive):** the walkthrough below traces one feature
 > through the layers using a video-call task. The *flow* (Varsha reads memory + PROFILE → decides which
 > domains are touched → spawns orchestrators in parallel → QA auto-runs → synthesize) is the general
 > pattern; the service/file/entity names are this project's. For a storefront the same flow would touch

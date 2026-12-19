@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (see
 > `~/varsha-kit/PROJECT-PROFILE.md`). Take the realtime hook/file names, ICE/TURN identity, gateway
-> URL, and session entity **from there or from live detection** — never assume FamilyCall's.
+> URL, and session entity **from there or from live detection** — never assume ExampleApp's.
 > Missing field → detect it, don't guess.
 >
 > **Activation gate:** Activate only when PROFILE `realtime: yes` (evidence: `coturn/` dir,
@@ -14,7 +14,7 @@
 (optionally) a background-blur hook — over the project's actual realtime files and session entity.
 
 ## useWebRTC (the connection hook)
-The session id parameter is the project's actual realtime session key (FamilyCall: `roomId`).
+The session id parameter is the project's actual realtime session key (ExampleApp: `roomId`).
 Signaling event names map to the project's signaling contract.
 
 ```typescript
@@ -54,9 +54,9 @@ signaling contract. The negotiation/buffering logic itself never changes.
      emit('leave-session'), close all peer connections, stop local tracks, disconnect socket
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > Signature param is `roomId`; events are `join-room` / `room-joined` / `peer-joined` / `offer` /
-> `answer` / `ice-candidate` / `peer-left` / `leave-room`. quick-ecommerce maps the same flow onto
+> `answer` / `ice-candidate` / `peer-left` / `leave-room`. example-monorepo maps the same flow onto
 > its own `videocall-service` + `signaling` event names.
 
 ### RTCPeerConnection Config
@@ -107,7 +107,7 @@ function useBackgroundBlur(inputStream: MediaStream | null): {
 ## Output
 The project's realtime media hook files, in its own layout.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > Files written:
 >   src/hooks/useWebRTC.ts

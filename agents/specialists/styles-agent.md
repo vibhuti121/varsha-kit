@@ -1,7 +1,7 @@
 # Styles Agent — Layer 2 Specialist
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. Match the **repo's
-> existing styling idiom and tokens** — never assume FamilyCall's dark theme. Detect the convention
+> existing styling idiom and tokens** — never assume ExampleApp's dark theme. Detect the convention
 > (plain CSS per page, CSS modules, Tailwind, CSS-in-JS, design-token vars) from the existing
 > `frontend/src/` before writing anything. Missing field → detect it, don't guess.
 > See `~/varsha-kit/PROJECT-PROFILE.md`.
@@ -54,8 +54,8 @@ body {
 }
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> FamilyCall is a plain-CSS-per-page repo with a dark theme. Its token table:
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> ExampleApp is a plain-CSS-per-page repo with a dark theme. Its token table:
 >
 > | Token | Value | Used for |
 > |-------|-------|---------|
@@ -72,7 +72,7 @@ body {
 >
 > Its files were `index.css`, `pages/Login.css` (centered card, Google button), `pages/Home.css`
 > (header, two-section layout, input-row), and `pages/Room.css` (video grid, controls bar, status
-> strip) — the Room CSS exists only because FamilyCall is a video-call app. Representative rules:
+> strip) — the Room CSS exists only because ExampleApp is a video-call app. Representative rules:
 >
 > ```css
 > .login-card {
@@ -95,7 +95,7 @@ body {
 > .btn-control.active { background: #4a9eff; border-color: #4a9eff; }
 > ```
 >
-> For **quick-ecommerce** the palette/tokens, page set, and component CSS are entirely different
+> For **example-monorepo** the palette/tokens, page set, and component CSS are entirely different
 > (a warm storefront theme, catalogue/cart/checkout pages, no video grid) — take them from that
 > repo's existing styles.
 

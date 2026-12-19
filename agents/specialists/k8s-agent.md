@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. **Enumerate services and
 > datastores from the PROFILE + `docker-compose*.yml`** and emit one Deployment+Service per service,
-> one StatefulSet+Service per datastore — do not assume FamilyCall's set. Deploy-identity values come
+> one StatefulSet+Service per datastore — do not assume ExampleApp's set. Deploy-identity values come
 > from project config, never hardcoded: namespace + secret names = the project name (PROFILE / repo
 > name), image repo = the project's registry, ingress `host` = the domain read from `.env` / infra
 > config, secret keys = the project's `.env.example`. Below, `<ns>` = the project namespace.
@@ -25,8 +25,8 @@ k8s/
 │   └── service.yaml
 └── ingress.yaml
 ```
-> **Example — FamilyCall (illustrative, not prescriptive):** dirs `postgres/`, `mongo/`,
-> `auth-service/`, `room-service/`, `signaling-service/`, `gateway/`, `frontend/`. quick-ecommerce
+> **Example — ExampleApp (illustrative, not prescriptive):** dirs `postgres/`, `mongo/`,
+> `auth-service/`, `room-service/`, `signaling-service/`, `gateway/`, `frontend/`. example-monorepo
 > would instead list `catalog/cart/inventory/payment/order/videocall/admin-app` + `redis/minio/
 > opensearch`, all enumerated from its own compose.
 
@@ -52,9 +52,9 @@ stringData:
   # one entry per secret in the project's .env.example
   <SECRET_KEY>: "<generated-or-read-from-config>"
 ```
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```yaml
-> metadata: { name: familycall-secrets, namespace: familycall }
+> metadata: { name: exampleapp-secrets, namespace: exampleapp }
 > stringData:
 >   JWT_SECRET: "<32-char-hex-from-openssl-rand-hex-32>"
 >   GOOGLE_CLIENT_ID: "<from-google-cloud-console>"
@@ -158,9 +158,9 @@ spec:
             initialDelaySeconds: 60
             periodSeconds: 30
 ```
-> **Example — FamilyCall (illustrative, not prescriptive):** its `auth-service` deploys
-> `image: familycall/auth-service:latest`, port `8081`, with `JWT_SECRET` / `GOOGLE_CLIENT_ID` /
-> `GOOGLE_CLIENT_SECRET` from `familycall-secrets` and `SPRING_DATASOURCE_URL:
+> **Example — ExampleApp (illustrative, not prescriptive):** its `auth-service` deploys
+> `image: exampleapp/auth-service:latest`, port `8081`, with `JWT_SECRET` / `GOOGLE_CLIENT_ID` /
+> `GOOGLE_CLIENT_SECRET` from `exampleapp-secrets` and `SPRING_DATASOURCE_URL:
 > jdbc:postgresql://postgres:5432/authdb`. Your project's service name, image, port, secret keys, and
 > datastore URL come from the PROFILE + its `.env.example`.
 
@@ -231,7 +231,7 @@ spec:
                 port:
                   number: <frontend-port>
 ```
-> **Example — FamilyCall (illustrative, not prescriptive):** `host: familycall.local`; prefixes
+> **Example — ExampleApp (illustrative, not prescriptive):** `host: exampleapp.local`; prefixes
 > `/api`, `/oauth2`, `/socket.io` → `gateway:8080`, catch-all `/` → `frontend:80`. Your project's host,
 > prefix set, and backend service names come from its routes + the PROFILE.
 

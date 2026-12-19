@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (see
 > `~/varsha-kit/PROJECT-PROFILE.md`). Take the signaling-service path, WebRTC-hook path, and
-> session entity **from there or from live detection** — never assume FamilyCall's. Missing field →
+> session entity **from there or from live detection** — never assume ExampleApp's. Missing field →
 > detect it, don't guess.
 >
 > **Activation gate:** Activate only when PROFILE `realtime: yes` (evidence: `coturn/` dir,
@@ -26,7 +26,7 @@ The project's signaling handler (server side) — named in the contract / PROFIL
 WebRTC hook is client-side and read-only here (flag changes to the WebRTC Agent). Operate on the
 project's actual realtime files.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > signaling-service/src/handlers/signaling.ts   ← server side
 > frontend/src/hooks/useWebRTC.ts               ← client side (read-only — flag to WebRTC Agent)
@@ -51,13 +51,13 @@ socket.on('event-name', (payload: PayloadType) => {
 ## Rules
 1. Every server event MUST have a matching client listener — flag to WebRTC Agent if not writing frontend
 2. Always type payloads — no `any`
-3. Broadcasts: use `io.to(<session-id>).emit()` for session-wide, `io.to(socketId).emit()` for point-to-point (FamilyCall's session id is `roomId`)
-4. Never mutate the session-state module directly — call its methods (FamilyCall: `roomManager`)
+3. Broadcasts: use `io.to(<session-id>).emit()` for session-wide, `io.to(socketId).emit()` for point-to-point (ExampleApp's session id is `roomId`)
+4. Never mutate the session-state module directly — call its methods (ExampleApp: `roomManager`)
 
 ## Output
 ```
 status: done | blocked | failed
-files_changed: [<the project's signaling handler>]   // e.g. (FamilyCall) signaling-service/src/handlers/signaling.ts
+files_changed: [<the project's signaling handler>]   // e.g. (ExampleApp) signaling-service/src/handlers/signaling.ts
 data: { events_added: string[], frontend_events_needed: string[] }
 blocked_on: "WebRTC Agent must add client listeners for: [events]"
 ```

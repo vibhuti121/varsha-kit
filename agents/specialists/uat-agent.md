@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. The services + ports to
 > health-check, the gateway base URL, the entities/routes under test, and whether to run the realtime
 > leg (PROFILE `realtime: yes`) all come from the PROFILE + the live API contract — never assume
-> FamilyCall's. The service source paths, JWT secret, and test commands are read from the project's
+> ExampleApp's. The service source paths, JWT secret, and test commands are read from the project's
 > `.env` / compose / config, never hardcoded. Missing field → detect it, don't guess.
 > See `~/varsha-kit/PROJECT-PROFILE.md`.
 
@@ -25,7 +25,7 @@ TypeScript      → 0 type errors (typed frontends)
 Service health  → every service in the PROFILE healthy
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > Login flow      → OAuth redirect → JWT issued → Home page loads
 > Room creation   → POST /api/rooms → room UUID returned → navigate to /room/:id
@@ -46,7 +46,7 @@ realtime/CORS-origin and per-service test steps on the detected stack and `realt
 each service's tests with its detected toolchain (`mvn test` for Spring, `npm test` for Node,
 `pytest` for Python, `go test ./...` for Go).
 
-> **Example — FamilyCall (illustrative, not prescriptive):** the concrete script below health-checks
+> **Example — ExampleApp (illustrative, not prescriptive):** the concrete script below health-checks
 > 5 named services, exercises the Room entity, and runs Node + Maven test suites. Treat it as a
 > template — substitute the PROFILE's values; do not run it verbatim against another project.
 
@@ -76,7 +76,7 @@ TOKEN=$(cd "$SIGNALING_DIR" && node -e "
 
 echo "=== HEALTH CHECKS ==="
 # Loop over "$SERVICE:$PORT" pairs built from the PROFILE's services list.
-# (FamilyCall example: "auth-service:8081" "room-service:8082" "signaling-service:3001" "gateway:8080" "frontend:5173")
+# (ExampleApp example: "auth-service:8081" "room-service:8082" "signaling-service:3001" "gateway:8080" "frontend:5173")
 for svc in $SERVICE_PORT_PAIRS; do
   name="${svc%%:*}"; port="${svc##*:}"
   code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:$port/health 2>/dev/null)
@@ -153,9 +153,9 @@ echo "════════════════════════�
 Build the checklist from the project's primary user journeys (the API contract + the realtime flag).
 The general spine: auth in → exercise the primary entity's create/read → exercise the realtime
 feature if `realtime: yes` (two tabs/devices) → sign out + auth-guard check. Use the frontend URL and
-auth identity from the project's config, not FamilyCall's.
+auth identity from the project's config, not ExampleApp's.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > □ Login
 >   □ Open http://localhost:5173

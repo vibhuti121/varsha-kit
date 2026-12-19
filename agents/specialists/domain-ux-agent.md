@@ -21,7 +21,7 @@ already exposes and pull it into the UI **client-side**:
 Before designing, **read the actual API responses and the type definitions** to see which fields are
 served but unused. Surfacing an existing field beats asking the backend for a new one.
 
-> **Example — MaLLADE / quick-ecommerce (illustrative, not prescriptive):**
+> **Example — example-monorepo (illustrative, not prescriptive):**
 > The primary entity is the catalogue product. The contract lives in `api.ts`/`types.ts`. The
 > backend already serves `provenance`, `variants`, `sku`, `category`, and hybrid recommendations —
 > the original catalogue rendered almost none of it. The rich endpoints:
@@ -34,11 +34,12 @@ served but unused. Surfacing an existing field beats asking the backend for a ne
 Every project has rules that must hold no matter what the UI does — re-verify them on **any change to
 a state-changing path** (cart, checkout, write actions), not just at build time.
 
-> **Example — MaLLADE / quick-ecommerce (illustrative, not prescriptive):**
-> Two invariants: (1) **honey is a hook, never buyable** — `isComingSoon(p) ⟺ category==='honey'`;
-> it shows a real jar image and feeds the one `notify('honey')` launch list, never an add-to-cart.
-> (2) **Checkout needs a non-guest account** — order-service 403s `guest-` tokens; guest
-> browse/cart is free; the cart carries over on sign-in; the UI says "Sign in to place your order."
+> **Example — example-monorepo (illustrative, not prescriptive):**
+> Two invariants: (1) **a teaser category is never buyable** — `isComingSoon(p) ⟺ p.category`
+> is in the teaser set; such a product renders a real image and feeds one `notify(category)`
+> launch list, never an add-to-cart. (2) **Checkout needs a non-guest account** — order-service
+> 403s `guest-` tokens; guest browse/cart is free; the cart carries over on sign-in; the UI says
+> "Sign in to place your order."
 > A different project has different invariants — extract them from its design system / contract and
 > defend those instead.
 

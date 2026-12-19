@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
 > Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take the target service name, its
 > detected stack, the datastore type, the base package, and the **entities/fields from the API
-> contract** — never assume FamilyCall's `User`/`Room`. If a needed field is missing, detect it from
+> contract** — never assume ExampleApp's `User`/`Room`. If a needed field is missing, detect it from
 > the project and note the gap; don't guess.
 
 **Parent:** Backend Orchestrator
@@ -97,13 +97,13 @@ For Node / other stacks, write the equivalent model + repository files in the pr
 - Optional<T> return types on findBy methods — never return null
 - These rules are JVM idioms; for Node/Python/Go follow the equivalent null-safety + ID convention
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> The templates above were originally baked for FamilyCall's two backend services:
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> The templates above were originally baked for ExampleApp's two backend services:
 > - `auth-service` (Postgres) → entity `User { Long id; String googleId (unique); String email }`,
 >   repo `UserRepository extends JpaRepository<User, Long>` with `findByGoogleId` / `findByEmail`.
 > - `room-service` (MongoDB) → document `Room { String id; name; createdBy; Instant createdAt }`,
 >   repo `RoomRepository extends MongoRepository<Room, String>` with `findByCreatedBy`.
 > DTOs: `record CreateRoomRequest(@NotBlank String name) {}`,
 > `record RoomResponse(String id, String name, String createdBy, Instant createdAt) {}`.
-> For another project (e.g. quick-ecommerce) the SAME shapes hold with entities `Product / Cart /
+> For another project (e.g. example-monorepo) the SAME shapes hold with entities `Product / Cart /
 > Order / …` — read the entity & field names from the API contract + PROFILE, not from this block.

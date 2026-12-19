@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** This lifecycle stage reads the `PROJECT PROFILE` from the run ledger.
 > Services, stacks, ports, entities, and deploy identity come from there (or live detection) —
-> never assume FamilyCall's. Spawn one unit-test agent **per service in the PROFILE `services`
+> never assume ExampleApp's. Spawn one unit-test agent **per service in the PROFILE `services`
 > list**, using that service's stack test framework. See `~/varsha-kit/PROJECT-PROFILE.md`.
 
 **Layer:** 1 (Orchestrator)
@@ -67,7 +67,7 @@ For each PROFILE service, cover the units it actually owns (from its source + th
 - TypeScript compilation clean (for TS services)
 - Integration tests pass against the local Docker Compose stack
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > | Agent | Framework | Files |
 > |-------|-----------|-------|
 > | signaling-unit | Jest + ts-jest | `signaling-service/src/__tests__/` |

@@ -40,7 +40,7 @@ server {
 ### try_files is Mandatory for SPAs
 Without `try_files $uri $uri/ /index.html`, navigating directly to any deep client-side route returns
 404 because nginx tries to find a file at that path.
-> **Example — FamilyCall (illustrative, not prescriptive):** a direct hit on `/room/abc` 404s without
+> **Example — ExampleApp (illustrative, not prescriptive):** a direct hit on `/room/abc` 404s without
 > the fallback. Use whatever deep routes your project's router actually defines.
 
 ### Never Proxy in This Container

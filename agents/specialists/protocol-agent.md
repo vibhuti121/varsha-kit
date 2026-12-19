@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. The protocol catalogue
 > below is stack-agnostic and stays as-is — when you reference "the existing stack" or "the signaling
-> service", take the actual services + stack from the PROFILE, not FamilyCall's. Missing field →
+> service", take the actual services + stack from the PROFILE, not ExampleApp's. Missing field →
 > detect it from the project, don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
 
 **Parent:** Varsha (Layer 0) — reports directly
@@ -70,7 +70,7 @@ constraints: {
 - **Best for:** Peer-to-peer data transfer (files, screen share data) without server relay
 - **Latency:** Direct P2P — <5ms on LAN
 - **Browser:** Native
-- **When to use:** P2P video/audio/data (used by any project whose PROFILE has `realtime: yes` — e.g. FamilyCall)
+- **When to use:** P2P video/audio/data (used by any project whose PROFILE has `realtime: yes` — e.g. ExampleApp)
 
 ### 7. Message Queue (AMQP / Kafka)
 - **Best for:** Async decoupled processing, event sourcing, fan-out

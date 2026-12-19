@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. Proxy targets are **the
 > services + ports the PROFILE lists** (typically the edge/gateway and the SPA frontend) — not a baked
-> FamilyCall route map. The domain always comes from `{$DOMAIN}` (read from the project's `.env` /
+> ExampleApp route map. The domain always comes from `{$DOMAIN}` (read from the project's `.env` /
 > infra config); never hardcode a domain or IP. Route prefixes come from the project's actual routes.
 
 **Parent:** DevOps Orchestrator
@@ -34,7 +34,7 @@ Use the actual service names + ports from the PROFILE.
     handle                   → <frontend-service>:<frontend-port>   ← catch-all SPA (LAST)
 }
 ```
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```caddy
 > {$DOMAIN} {
 >     handle /oauth2/*        → gateway:8080
@@ -46,12 +46,12 @@ Use the actual service names + ports from the PROFILE.
 >     handle                  → frontend:80    ← catch-all SPA
 > }
 > ```
-> Here `/auth/callback` is a React SPA route, so FamilyCall routes specific `/auth/*` paths instead of
+> Here `/auth/callback` is a React SPA route, so ExampleApp routes specific `/auth/*` paths instead of
 > the whole prefix. Check your project's router for the equivalent SPA-vs-backend prefix collisions.
 
 ## Rules
 1. **Don't blanket-proxy a prefix the SPA also owns** — route the specific backend sub-paths instead.
-   (FamilyCall's case: `/auth/callback` is an SPA route, so it never uses `/auth/*`.)
+   (ExampleApp's case: `/auth/callback` is an SPA route, so it never uses `/auth/*`.)
 2. More specific paths must come BEFORE less specific ones
 3. Catch-all `handle { reverse_proxy <frontend-service>:<frontend-port> }` must always be LAST
 4. WebSocket routes need no special config — Caddy proxies WS automatically (relevant when

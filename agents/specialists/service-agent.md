@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
 > Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take the target service name, its
 > detected stack, the base package, and the **domain (entities + operations) from the API
-> contract** — never assume FamilyCall's `Room`/`User`/`Jwt`. If a needed field is missing, detect
+> contract** — never assume ExampleApp's `Room`/`User`/`Jwt`. If a needed field is missing, detect
 > it from the project and note the gap; don't guess.
 
 **Parent:** Backend Orchestrator
@@ -100,7 +100,7 @@ public class JwtService {
 ```
 
 ## Identity-Service "find-or-create + validate" Pattern (for the auth/identity service)
-The entity here (`User`) and lookup key (`googleId`) are the FamilyCall example — replace with the
+The entity here (`User`) and lookup key (`googleId`) are the ExampleApp example — replace with the
 contract's identity entity and external-id field for the project at hand.
 ```java
 @Service
@@ -162,12 +162,12 @@ For Node / other stacks, write the equivalent service module(s) in the project's
   Node `fetch`/axios) in a dedicated client class
 - Test the service layer with plain unit tests (no framework context needed)
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> The concrete classes above were baked for FamilyCall:
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> The concrete classes above were baked for ExampleApp:
 > - `RoomService` (room-service, MongoDB) — `createRoom(name, createdBy)` mints a UUID id; `getRoom(id)`
 >   throws `ResponseStatusException(NOT_FOUND)` when absent.
 > - `JwtService` (auth-service) — `generate(userId, email)` / `parse(token)` over `${app.jwt.secret}`.
 > - `UserService` (auth-service) — `findOrCreate(googleId, email)` and `validateToken(token)`.
 > - `signaling-service` (Node) — no service layer; socket handlers over a `Map<roomId, Set<socketId>>`.
-> For another project (e.g. quick-ecommerce) the same patterns apply to `CartService`,
+> For another project (e.g. example-monorepo) the same patterns apply to `CartService`,
 > `OrderService`, `PaymentService`, etc. — read the service + entity names from the PROFILE + contract.
