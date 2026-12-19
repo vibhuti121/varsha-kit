@@ -26,10 +26,41 @@ BACKTICK_PATH = re.compile(rf"`((?:{_DIRS})/[^`\s]+)`")
 # unchecked until a spec move left seven of them pointing at nothing.
 BARE_PATH = re.compile(rf"(?<![`\w/.])((?:{_DIRS})/[\w./-]+\.(?:md|py|sh|json|yml))(?![`\w])")
 
-# Paths that belong to the repo the kit is installed INTO, not to this repo.
+# Paths that belong to the repo the kit is installed INTO, not to this repo. They cannot be
+# resolved here, but the one the specs actually depend on IS verified - see check_install_paths().
 EXEMPT_PREFIXES = (".claude/",)
 
+# What install-agents.py writes, relative to the target repo root.
+INSTALL_PROFILE_PATH = ".claude/agents/PROJECT-PROFILE.md"
+
 errors: list[str] = []
+
+
+def check_install_paths() -> None:
+    """The specs' Step 0 path must be the path the installer actually writes.
+
+    ~50 specs tell the agent to read `.claude/agents/PROJECT-PROFILE.md`. That is a path in the
+    TARGET repo, so the generic link check cannot resolve it - but it can be checked against the
+    installer, which is the thing that creates it. Drift here is silent and total: the agent
+    follows the instruction, finds nothing, and carries on.
+    """
+    installer = (ROOT / "agents" / "tools" / "install-agents.py").read_text()
+    if 'dest_root / "PROJECT-PROFILE.md"' not in installer:
+        errors.append(
+            "agents/tools/install-agents.py no longer writes PROJECT-PROFILE.md into "
+            "<target>/.claude/agents/, but the specs still tell the agent to read it there"
+        )
+
+    citing = [
+        p.relative_to(ROOT)
+        for p in ROOT.rglob("*.md")
+        if ".git/" not in str(p) and INSTALL_PROFILE_PATH in p.read_text()
+    ]
+    if not citing:
+        errors.append(
+            f"no spec references {INSTALL_PROFILE_PATH} - the Step 0 instruction has gone missing"
+        )
+    return len(citing)
 
 
 def main() -> int:
@@ -68,12 +99,15 @@ def main() -> int:
             if not (ROOT / target).exists():
                 errors.append(f"{rel}: backticked path `{target}` does not exist")
 
+    citing = check_install_paths()
+
     if errors:
         for e in sorted(set(errors)):
             print(f"FAIL  {e}")
         return 1
 
-    print(f"ok  {checked} in-repo references all resolve")
+    print(f"ok  {checked} in-repo references all resolve; the {citing} files citing "
+          f"{INSTALL_PROFILE_PATH} match what the installer writes")
     return 0
 
 

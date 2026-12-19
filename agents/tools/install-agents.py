@@ -66,16 +66,20 @@ def yaml_escape(s: str) -> str:
 
 
 def pick_model(node: dict) -> str:
-    """Model tiering: honor an explicit graph hint, else derive by role.
-    micro/ -> haiku; problem-solver/security/migration -> opus; else sonnet.
-    Specs under agents/optional/ are outside the micro/ path, so they pin `model` in graph.json."""
-    if node.get("model"):
-        return node["model"]
-    if "/micro/" in node.get("spec", ""):
-        return "haiku"
-    if node["id"] in {"problem-solver", "security-agent", "migration-agent"}:
-        return "opus"
-    return "sonnet"
+    """The node's declared tier. Every spec node MUST declare `model` in graph.json.
+
+    There is deliberately no fallback. The old heuristic (micro/ -> haiku, else sonnet) meant a
+    node that declared nothing still installed as sonnet, so scripts/check_specs.py could never
+    catch an untiered agent - and 9 agents AGENT_SYSTEM.md documents as haiku were quietly
+    installing as sonnet, against the kit's own cost argument. An absent tier is now an error.
+    """
+    model = node.get("model")
+    if not model:
+        raise SystemExit(
+            f"ERROR: node `{node['id']}` declares no `model` in graph.json. "
+            f"Every agent must name its tier - an untiered agent inherits the default (Opus)."
+        )
+    return model
 
 
 def build_frontmatter(node: dict, installed: set | None = None) -> str:
@@ -99,11 +103,17 @@ def build_frontmatter(node: dict, installed: set | None = None) -> str:
     tools = list(node.get("tools", []) or [])
     if reportees:
         tools.append("Agent")
+    if not tools:
+        # An OMITTED tools: line means the subagent inherits every tool, Write/Edit/Bash
+        # included - the exact inverse of the deny this allowlist is for. Never omit it.
+        raise SystemExit(
+            f"ERROR: node `{nid}` declares no tools. Omitting `tools:` grants the subagent "
+            f"ALL tools, including Write and Edit. Declare an explicit allowlist in graph.json."
+        )
 
     lines = ["---", f"name: {nid}", f"description: {yaml_escape(desc)}"]
     lines.append(f"model: {pick_model(node)}")
-    if tools:
-        lines.append(f"tools: {', '.join(tools)}")
+    lines.append(f"tools: {', '.join(tools)}")
     lines.append("---")
     return "\n".join(lines) + "\n\n"
 
@@ -200,11 +210,18 @@ def main():
     profile_src = KIT_ROOT.parent / "PROJECT-PROFILE.md"
     if not profile_src.is_file():
         sys.exit(f"ERROR: {profile_src} is missing; every spec references it at Step 0")
-    if not args.dry_run:
+    profile_dest = dest_root / "PROJECT-PROFILE.md"
+    # The whole point of this file is that a project fills it in. Overwriting an edited copy
+    # would throw that away silently, so only write it when it is absent or unchanged.
+    if profile_dest.is_file() and profile_dest.read_text() != profile_src.read_text():
+        print(f"KEPT   {profile_dest} - it differs from the kit's copy, so it looks filled in.\n"
+              f"       Delete it and re-run if you want the generic profile back.\n")
+    elif args.dry_run:
+        print(f"WOULD COPY PROJECT-PROFILE.md -> {profile_dest}\n")
+    else:
         dest_root.mkdir(parents=True, exist_ok=True)
-        (dest_root / "PROJECT-PROFILE.md").write_text(profile_src.read_text())
-    print(f"{'WOULD COPY' if args.dry_run else 'COPIED'} PROJECT-PROFILE.md -> "
-          f"{dest_root / 'PROJECT-PROFILE.md'}\n")
+        profile_dest.write_text(profile_src.read_text())
+        print(f"COPIED PROJECT-PROFILE.md -> {profile_dest}\n")
 
     rows = []
     written = 0
