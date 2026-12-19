@@ -369,7 +369,7 @@ Varsha: synthesizes all outputs → Done+Next report
 
 ### Layer 3 — Micro-Specialists
 
-Single-responsibility, single-command agents. All use **haiku** (fast, cheap, deterministic).
+Single-responsibility, single-command agents. The pollers use **haiku** (fast, cheap, deterministic) and are read-only. Two exceptions WRITE and are tiered accordingly: `sql-writer` (haiku, writes one Flyway file) and `roommanager-agent` (sonnet, realtime). Every tier is declared in `agents/graph.json`; `rules.read_only_agents` is the source of truth for who writes.
 
 | Micro-Specialist | Spec File | Parent | Single Job |
 |-----------------|-----------|--------|------------|

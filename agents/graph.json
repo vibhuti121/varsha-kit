@@ -68,7 +68,8 @@
       ],
       "trigger": "Task touches Java service, REST endpoint, DB schema, Node.js service",
       "slash_command": "~/.claude/commands/build.md",
-      "spec": "agents/orchestrators/backend-orchestrator.md"
+      "spec": "agents/orchestrators/backend-orchestrator.md",
+      "model": "sonnet"
     },
     {
       "id": "frontend-orchestrator",
@@ -92,7 +93,8 @@
       ],
       "trigger": "Task touches .tsx, .ts, CSS, Vite config, React component",
       "slash_command": "~/.claude/commands/frontend.md",
-      "spec": "agents/orchestrators/frontend-orchestrator.md"
+      "spec": "agents/orchestrators/frontend-orchestrator.md",
+      "model": "sonnet"
     },
     {
       "id": "devops-orchestrator",
@@ -116,7 +118,8 @@
       ],
       "trigger": "Task touches Dockerfile, docker-compose, nginx.conf, K8s manifests, Caddyfile",
       "slash_command": "~/.claude/commands/devops.md",
-      "spec": "agents/orchestrators/devops-orchestrator.md"
+      "spec": "agents/orchestrators/devops-orchestrator.md",
+      "model": "sonnet"
     },
     {
       "id": "qa-orchestrator",
@@ -140,7 +143,8 @@
       ],
       "trigger": "AUTO — runs after every file change in any service",
       "slash_command": "~/.claude/commands/qa.md",
-      "spec": "agents/orchestrators/qa-orchestrator.md"
+      "spec": "agents/orchestrators/qa-orchestrator.md",
+      "model": "sonnet"
     },
     {
       "id": "infra-orchestrator",
@@ -162,7 +166,8 @@
       ],
       "trigger": "Task touches .env, gcloud, OAuth client, cloud provider setup",
       "slash_command": "~/.claude/commands/infra.md",
-      "spec": "agents/orchestrators/infra-orchestrator.md"
+      "spec": "agents/orchestrators/infra-orchestrator.md",
+      "model": "sonnet"
     },
     {
       "id": "problem-solver",
@@ -186,7 +191,8 @@
       ],
       "trigger": "make up fails, test fails, health check non-200, user says broken/error/not working",
       "slash_command": "~/.claude/commands/solve.md",
-      "spec": "agents/orchestrators/problem-solver.md"
+      "spec": "agents/orchestrators/problem-solver.md",
+      "model": "opus"
     },
     {
       "id": "research-agent",
@@ -201,7 +207,8 @@
         "Read"
       ],
       "trigger": "Varsha needs external knowledge: library versions, API docs, cloud pricing, best practices",
-      "spec": "agents/specialists/research-agent.md"
+      "spec": "agents/specialists/research-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "model-agent",
@@ -217,7 +224,8 @@
         "Edit"
       ],
       "trigger": "New entity or DB schema needed",
-      "spec": "agents/specialists/model-agent.md"
+      "spec": "agents/specialists/model-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "controller-agent",
@@ -233,7 +241,8 @@
         "Edit"
       ],
       "trigger": "New API endpoint needed",
-      "spec": "agents/specialists/controller-agent.md"
+      "spec": "agents/specialists/controller-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "config-agent",
@@ -249,7 +258,8 @@
         "Edit"
       ],
       "trigger": "Security config, DB config, OAuth config change needed",
-      "spec": "agents/specialists/config-agent.md"
+      "spec": "agents/specialists/config-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "build-agent",
@@ -263,7 +273,8 @@
         "Bash"
       ],
       "trigger": "After any backend or frontend change",
-      "spec": "agents/specialists/build-agent.md"
+      "spec": "agents/specialists/build-agent.md",
+      "model": "haiku"
     },
     {
       "id": "service-agent",
@@ -279,7 +290,8 @@
         "Edit"
       ],
       "trigger": "Business logic needed between controller and repository",
-      "spec": "agents/specialists/service-agent.md"
+      "spec": "agents/specialists/service-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "test-agent",
@@ -296,7 +308,8 @@
         "Edit"
       ],
       "trigger": "Tests needed or mvn test / npm test called",
-      "spec": "agents/specialists/test-agent.md"
+      "spec": "agents/specialists/test-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "router-agent",
@@ -312,7 +325,8 @@
         "Edit"
       ],
       "trigger": "New route or auth guard needed",
-      "spec": "agents/specialists/router-agent.md"
+      "spec": "agents/specialists/router-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "pages-agent",
@@ -328,7 +342,8 @@
         "Edit"
       ],
       "trigger": "New page or major UI component needed",
-      "spec": "agents/specialists/pages-agent.md"
+      "spec": "agents/specialists/pages-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "hooks-agent",
@@ -344,7 +359,8 @@
         "Edit"
       ],
       "trigger": "New hook or WebRTC/media logic change needed",
-      "spec": "agents/specialists/hooks-agent.md"
+      "spec": "agents/specialists/hooks-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "styles-agent",
@@ -360,7 +376,8 @@
         "Edit"
       ],
       "trigger": "UI styling change needed",
-      "spec": "agents/specialists/styles-agent.md"
+      "spec": "agents/specialists/styles-agent.md",
+      "model": "haiku"
     },
     {
       "id": "tsc-agent",
@@ -375,7 +392,8 @@
         "Grep"
       ],
       "trigger": "Auto after every .ts/.tsx change",
-      "spec": "agents/specialists/tsc-agent.md"
+      "spec": "agents/specialists/tsc-agent.md",
+      "model": "haiku"
     },
     {
       "id": "docker-agent",
@@ -391,7 +409,8 @@
         "Edit"
       ],
       "trigger": "New service Dockerfile needed or existing one broken",
-      "spec": "agents/specialists/docker-agent.md"
+      "spec": "agents/specialists/docker-agent.md",
+      "model": "haiku"
     },
     {
       "id": "compose-agent",
@@ -407,7 +426,8 @@
         "Edit"
       ],
       "trigger": "New service added to compose or networking change",
-      "spec": "agents/specialists/compose-agent.md"
+      "spec": "agents/specialists/compose-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "nginx-agent",
@@ -423,7 +443,8 @@
         "Edit"
       ],
       "trigger": "Nginx config change needed",
-      "spec": "agents/specialists/nginx-agent.md"
+      "spec": "agents/specialists/nginx-agent.md",
+      "model": "haiku"
     },
     {
       "id": "k8s-agent",
@@ -440,7 +461,8 @@
         "Edit"
       ],
       "trigger": "Kubernetes deployment needed (Phase 2)",
-      "spec": "agents/specialists/k8s-agent.md"
+      "spec": "agents/specialists/k8s-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "network-agent",
@@ -454,7 +476,8 @@
         "Bash"
       ],
       "trigger": "Network connectivity issue — port not open, WebSocket failing, CORS error",
-      "spec": "agents/specialists/network-agent.md"
+      "spec": "agents/specialists/network-agent.md",
+      "model": "haiku"
     },
     {
       "id": "gcloud-agent",
@@ -468,7 +491,8 @@
         "Bash"
       ],
       "trigger": "GCP project setup needed",
-      "spec": "agents/specialists/gcloud-agent.md"
+      "spec": "agents/specialists/gcloud-agent.md",
+      "model": "haiku"
     },
     {
       "id": "oauth-agent",
@@ -482,7 +506,8 @@
         "Bash"
       ],
       "trigger": "Google OAuth credentials needed",
-      "spec": "agents/specialists/oauth-agent.md"
+      "spec": "agents/specialists/oauth-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "secrets-agent",
@@ -498,7 +523,8 @@
         "Edit"
       ],
       "trigger": ".env setup or secret rotation",
-      "spec": "agents/specialists/secrets-agent.md"
+      "spec": "agents/specialists/secrets-agent.md",
+      "model": "haiku"
     },
     {
       "id": "os-agent",
@@ -512,7 +538,8 @@
         "Bash"
       ],
       "trigger": "System-level problem — process crash, OOM, permission denied",
-      "spec": "agents/specialists/os-agent.md"
+      "spec": "agents/specialists/os-agent.md",
+      "model": "haiku"
     },
     {
       "id": "contract-agent",
@@ -527,7 +554,8 @@
         "Bash"
       ],
       "trigger": "After any backend endpoint or frontend API call change",
-      "spec": "agents/specialists/contract-agent.md"
+      "spec": "agents/specialists/contract-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "uat-agent",
@@ -541,7 +569,8 @@
         "Bash"
       ],
       "trigger": "After a complete feature is built",
-      "spec": "agents/specialists/uat-agent.md"
+      "spec": "agents/specialists/uat-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "realtime-orchestrator",
@@ -842,7 +871,8 @@
         "Grep"
       ],
       "trigger": "A goal is blocked by one or more unknown values (cloud project, account, region, IP, realm, secret) that must be discovered before continuing",
-      "spec": "agents/specialists/ops-resolver-agent.md"
+      "spec": "agents/specialists/ops-resolver-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "protocol-agent",
@@ -860,7 +890,8 @@
         "Edit"
       ],
       "trigger": "New integration / inter-service comms / external API: REST vs WebSocket vs gRPC vs MCP choice, or any new external dependency added",
-      "spec": "agents/specialists/protocol-agent.md"
+      "spec": "agents/specialists/protocol-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "design-agent",
@@ -876,7 +907,8 @@
         "WebSearch"
       ],
       "trigger": "\"What should this surface look like\" — a UI surface needs a design direction chosen before build",
-      "spec": "agents/specialists/design-agent.md"
+      "spec": "agents/specialists/design-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "domain-ux-agent",
@@ -891,7 +923,8 @@
         "WebFetch"
       ],
       "trigger": "Catalogue/list/detail/search UX work; de-static-ify a data surface over existing endpoints",
-      "spec": "agents/specialists/domain-ux-agent.md"
+      "spec": "agents/specialists/domain-ux-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "architecture-agent",
@@ -940,7 +973,8 @@
         "WebFetch"
       ],
       "trigger": "Verify a frontend build before it's called finished — screenshots, Lighthouse, a11y, served-bundle proof",
-      "spec": "agents/specialists/frontend-qa-agent.md"
+      "spec": "agents/specialists/frontend-qa-agent.md",
+      "model": "sonnet"
     }
   ],
   "edges": [
@@ -1247,7 +1281,7 @@
   ],
   "rules": {
     "file_writing": "LEAF-WRITER model. A specialist that owns a clean, non-overlapping file slice writes that slice directly (tools include Write+Edit) — no re-transcription through a parent. Read-only agents research / verify / diagnose / decide and return findings (no Write/Edit). Orchestrators coordinate (spawn + integrate) and are read-only by default. Varsha owns cross-cutting / shared files and final integration. The writable leaves: model, controller, config, service, test, migration, sql-writer (backend); router, pages, hooks, styles (frontend; hooks writes data hooks always and realtime hooks only when PROFILE realtime: yes); docker, compose, nginx, k8s, caddy (devops); secrets (infra); webrtc, websocket, turn, roommanager (realtime); plus protocol-agent (its own decision/spec doc only).",
-    "write_ownership": "Writes belong to whoever owns a clean file slice. In the generic kit the owner is the leaf specialist for that slice (see file_writing); read-only specialists (research-agent, architecture-agent, code-navigator, design-agent, domain-ux-agent, frontend-qa-agent, security-agent, contract-agent, uat-agent, build-agent, network-agent, os-agent, tsc-agent, ops-resolver-agent, and all micro pollers) NEVER write. tsc-agent reports TS errors; the owning frontend leaf fixes them. ops-resolver-agent discovers values; secrets-agent owns .env writes. A project MAY transfer ownership of a domain's writes to a tuned override via .claude/varsha-routing.md (e.g. fe-lead/devops/sysdesign in example-monorepo, each writing within its proven lane). Varsha always owns cross-cutting / shared-file changes (package.json, central types, compose references touched by multiple domains) and final integration.",
+    "write_ownership": "Writes belong to whoever owns a clean file slice. In the generic kit the owner is the leaf specialist for that slice (see file_writing); the agents listed in rules.read_only_agents NEVER write - that array is the single source of truth and scripts/check_specs.py enforces it. Note that sql-writer and roommanager-agent live under micro/ but DO write, so 'all micro agents are read-only' is false; the array is exact. tsc-agent reports TS errors; the owning frontend leaf fixes them. ops-resolver-agent discovers values; secrets-agent owns .env writes. A project MAY transfer ownership of a domain's writes to a tuned override via .claude/varsha-routing.md (e.g. fe-lead/devops/sysdesign in example-monorepo, each writing within its proven lane). Varsha always owns cross-cutting / shared-file changes (package.json, central types, compose references touched by multiple domains) and final integration.",
     "shared_writer_guard": "service-agent is the only writable leaf with two bosses (backend-orchestrator + problem-solver). To avoid concurrent writes to the same files, problem-solver fixes services THROUGH backend-orchestrator (or escalates to Varsha); it must not spawn service-agent for a write that races a backend-orchestrator write. Shared read-only leaves (build-agent, tsc-agent, network-agent) carry no such risk.",
     "reserved_project_names": [
       "fe-lead",
@@ -1264,6 +1298,30 @@
     "parallel_spawn": "Varsha spawns orchestrators in parallel when tasks are independent.",
     "no_questions": "Varsha never asks user questions. State assumption and execute. Present Option A/B only when a real decision is needed.",
     "output_format": "Every agent ends with: status + files_changed + blocked_on (if any). Varsha ends with: Done: [what] + Next: [one action].",
-    "project_overrides": "When a project installs these agents it MAY define a .claude/varsha-routing.md table that PREFERS hand-tuned project agents over the generic kit ones for matching domains; the generic agent is fallback only. example-monorepo prefers: frontend/storefront UI -> fe-lead (not frontend-orchestrator); deploy/prod/compose -> devops (not devops-orchestrator); architecture/scaling/schema -> sysdesign; read-the-code/orientation -> codebase-explorer. Varsha reads that table at Step 0c and applies it ahead of this graph's delegate edges."
+    "project_overrides": "When a project installs these agents it MAY define a .claude/varsha-routing.md table that PREFERS hand-tuned project agents over the generic kit ones for matching domains; the generic agent is fallback only. example-monorepo prefers: frontend/storefront UI -> fe-lead (not frontend-orchestrator); deploy/prod/compose -> devops (not devops-orchestrator); architecture/scaling/schema -> sysdesign; read-the-code/orientation -> codebase-explorer. Varsha reads that table at Step 0c and applies it ahead of this graph's delegate edges.",
+    "read_only_agents": [
+      "architecture-agent",
+      "build-agent",
+      "bundle-sizer",
+      "code-navigator",
+      "container-restarter",
+      "contract-agent",
+      "dependency-auditor",
+      "design-agent",
+      "domain-ux-agent",
+      "env-validator",
+      "frontend-qa-agent",
+      "health-poller",
+      "ice-tester",
+      "log-tailer",
+      "network-agent",
+      "ops-resolver-agent",
+      "os-agent",
+      "port-checker",
+      "research-agent",
+      "security-agent",
+      "tsc-agent",
+      "uat-agent"
+    ]
   }
 }

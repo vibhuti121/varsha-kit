@@ -46,9 +46,13 @@ if [ -n "$name_hits" ]; then
   echo "$name_hits" | sed 's/^/        /'
 fi
 
-# Real network identity and credential shapes. Documentation placeholders
-# (0.0.0.0, 127.0.0.1, 192.0.2.x, example.test) are allowed.
-leaks=$(grep -rnE --exclude-dir=.git --exclude-dir=__pycache__ \
+# Real network identity and credential shapes.
+#
+# -o prints each MATCH on its own line, not the whole line. Filtering whole lines used to mean a
+# real public IP sharing a line with `127.0.0.1` or a <PLACEHOLDER> was discarded with it - and
+# these example blocks put exactly those side by side.
+allowed_ip='^(0\.0\.0\.0|127\.0\.0\.1|255\.255\.255\.(0|255)|10\.0\.0\.[0-9]{1,3}|192\.0\.2\.[0-9]{1,3}|198\.51\.100\.[0-9]{1,3}|203\.0\.113\.[0-9]{1,3})$'
+leaks=$(grep -rnoE --exclude-dir=.git --exclude-dir=__pycache__ \
           --exclude="$self" \
           -e '([0-9]{1,3}\.){3}[0-9]{1,3}' \
           -e '[A-Za-z0-9._%+-]+@(gmail|yahoo|outlook|hotmail)\.' \
@@ -56,7 +60,8 @@ leaks=$(grep -rnE --exclude-dir=.git --exclude-dir=__pycache__ \
           -e 'AKIA[0-9A-Z]{16}' \
           -e 'BEGIN [A-Z ]*PRIVATE KEY' \
           . \
-        | grep -vE '0\.0\.0\.0|127\.0\.0\.1|192\.0\.2\.|198\.51\.100\.|203\.0\.113\.|<[A-Z_]+>' \
+        | awk -F: -v ok="$allowed_ip" '{ m = $3; for (i = 4; i <= NF; i++) m = m ":" $i;
+                                        if (m !~ ok) print }' \
         || true)
 if [ -n "$leaks" ]; then
   fail "possible real host / credential:"

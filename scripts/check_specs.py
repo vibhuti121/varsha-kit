@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
-"""Invariant checks on what install-agents.py will actually emit.
+"""Invariants on what install-agents.py will actually emit.
 
-The kit's spec markdown is deliberately frontmatter-free; `model:` and `tools:` are generated
-from graph.json by agents/tools/install-agents.py. So the invariants are checked on the
-*resolved* frontmatter, not on the markdown.
+The kit's spec markdown is deliberately frontmatter-free; `name`, `description`, `model` and
+`tools` are generated from graph.json. So the invariants are checked against the graph and the
+generated frontmatter, not against the markdown.
 
-  1. Every spawnable node resolves to a known model tier - no node may inherit the default.
-  2. A node the graph calls read-only must not be granted a write tool.
-  3. A node with reportees gets Agent; a node without reportees must not declare Agent.
-  4. Generated `name:` values are unique.
+  1. Every spawnable node DECLARES a model tier. Checked on the raw `model` key, never on a
+     resolved value - an earlier version checked the resolved value, which a fallback made
+     impossible to fail, and 9 agents documented as haiku were installing as sonnet.
+  2. Every spawnable node declares a non-empty tools allowlist. An omitted `tools:` line grants
+     the subagent every tool, Write and Edit included - the inverse of the intended deny.
+  3. An agent named in rules.read_only_agents declares no write tool.
+  4. No node declares Agent by hand; the installer adds it from reportees.
+  5. Generated names are unique, and the generated frontmatter carries model and tools.
 """
 import json
 import sys
 from pathlib import Path
+from importlib.machinery import SourceFileLoader
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "agents" / "tools"))
-
-from importlib.machinery import SourceFileLoader  # noqa: E402
 
 installer = SourceFileLoader(
     "install_agents", str(ROOT / "agents" / "tools" / "install-agents.py")
@@ -26,20 +28,25 @@ installer = SourceFileLoader(
 KNOWN_MODELS = {"haiku", "sonnet", "opus"}
 WRITE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 
-# Mirrors rules.write_ownership in agents/graph.json: these never write.
-READ_ONLY = {
-    "research-agent", "architecture-agent", "code-navigator", "design-agent",
-    "domain-ux-agent", "frontend-qa-agent", "security-agent", "contract-agent",
-    "uat-agent", "build-agent", "network-agent", "os-agent", "tsc-agent",
-    "ops-resolver-agent",
-}
-
 errors: list[str] = []
 
 
 def main() -> int:
     graph = json.loads((ROOT / "agents" / "graph.json").read_text())
+
+    read_only = graph["rules"].get("read_only_agents")
+    if not read_only:
+        print("FAIL  rules.read_only_agents is missing - it is the source of truth for which "
+              "agents never write")
+        return 1
+    read_only = set(read_only)
+
+    all_ids = {n["id"] for n in graph["nodes"]}
+    for rid in sorted(read_only - all_ids):
+        errors.append(f"rules.read_only_agents names `{rid}`, which is not a node")
+
     names: list[str] = []
+    tiers: dict[str, int] = {}
 
     for node in graph["nodes"]:
         nid = node["id"]
@@ -47,27 +54,38 @@ def main() -> int:
             continue  # `user` / `varsha`: not installed as subagents
         names.append(nid)
 
-        model = installer.pick_model(node)
-        if model not in KNOWN_MODELS:
-            errors.append(f"{nid}: resolves to unknown model `{model}`")
+        declared_model = node.get("model")
+        if not declared_model:
+            errors.append(f"{nid}: declares no `model` - it would inherit the default (Opus)")
+        elif declared_model not in KNOWN_MODELS:
+            errors.append(f"{nid}: unknown model `{declared_model}`")
+        else:
+            tiers[declared_model] = tiers.get(declared_model, 0) + 1
 
         tools = set(node.get("tools") or [])
-        reportees = node.get("reportees") or []
+        if not tools:
+            errors.append(
+                f"{nid}: declares no tools - an omitted `tools:` line grants ALL tools"
+            )
+        if "Agent" in tools:
+            errors.append(f"{nid}: declares Agent in tools; the installer adds it from reportees")
 
-        if nid in READ_ONLY:
+        if nid in read_only:
             bad = tools & WRITE_TOOLS
             if bad:
                 errors.append(
-                    f"{nid}: graph calls it read-only but it declares {sorted(bad)}"
+                    f"{nid}: rules.read_only_agents says it never writes, but it declares "
+                    f"{sorted(bad)}"
                 )
-        if "Agent" in tools:
-            errors.append(f"{nid}: declares Agent in tools; the installer adds it from reportees")
-        if reportees and not tools:
-            errors.append(f"{nid}: has reportees but declares no tools, so it cannot spawn")
 
-        fm = installer.build_frontmatter(node)
-        if "\nmodel: " not in fm:
-            errors.append(f"{nid}: generated frontmatter has no model line")
+        try:
+            fm = installer.build_frontmatter(node)
+        except SystemExit as exc:
+            errors.append(f"{nid}: installer refuses to generate frontmatter - {exc}")
+            continue
+        for key in ("model: ", "tools: "):
+            if f"\n{key}" not in fm:
+                errors.append(f"{nid}: generated frontmatter has no `{key.strip()}` line")
 
     dupes = {n for n in names if names.count(n) > 1}
     for d in sorted(dupes):
@@ -78,7 +96,9 @@ def main() -> int:
             print(f"FAIL  {e}")
         return 1
 
-    print(f"ok  {len(names)} spawnable specs: models resolve, read-only agents cannot write")
+    tier_str = ", ".join(f"{v} {k}" for k, v in sorted(tiers.items()))
+    print(f"ok  {len(names)} spawnable specs: every tier declared ({tier_str}), every tools list "
+          f"explicit, {len(read_only)} read-only agents cannot write")
     return 0
 
 

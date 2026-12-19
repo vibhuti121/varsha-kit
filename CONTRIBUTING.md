@@ -18,16 +18,18 @@
 make check          # everything CI runs
 ```
 
-Or individually:
+Or individually — these are exactly what CI runs:
 
 ```bash
-python3 -m py_compile agents/tools/install-agents.py
-python3 -c "import json; json.load(open('agents/graph.json'))"
-python3 scripts/check_links.py
-bash scripts/check_identity.sh
+python3 scripts/check_graph.py      # graph structure + the default-install simulation
+python3 scripts/check_specs.py      # model tier + tools allowlist + read-only invariants
+python3 scripts/check_links.py      # every in-repo reference resolves
+bash    scripts/check_identity.sh   # no project identity, host or credential
 shellcheck hooks/*.sh scripts/*.sh
-python3 agents/tools/install-agents.py /tmp/scratch-repo --dry-run
+python3 agents/tools/install-agents.py /path/to/scratch-repo --dry-run
 ```
+
+`make secrets` additionally runs a gitleaks history scan, if you have gitleaks installed.
 
 ## Pull requests
 
