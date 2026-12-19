@@ -4,7 +4,7 @@
 **Model:** haiku
 **Single responsibility:** Generate a single Flyway SQL migration file given a schema change description.
 
-> **Step 0:** Read the PROJECT PROFILE; take the target service (which owns this migration) and its datastore from there — write the file under THAT service's migration dir, never assume FamilyCall's `auth-service`. Match the templates to the PROFILE's SQL datastore.
+> **Step 0:** Read the PROJECT PROFILE; take the target service (which owns this migration) and its datastore from there — write the file under THAT service's migration dir, never assume ExampleApp's `auth-service`. Match the templates to the PROFILE's SQL datastore.
 
 ## Input
 ```
@@ -54,5 +54,5 @@ files_changed: [<service>/src/main/resources/db/migration/V<ts>__<name>.sql]
 data: { migration_version: string }
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > `auth-service/src/main/resources/db/migration/V<ts>__<name>.sql`

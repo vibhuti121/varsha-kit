@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. The repo root, output
 > paths (`.env`, `k8s/secrets.yaml`), the k8s namespace, and which services to restart all come from
-> the project — **never** hardcoded to FamilyCall. **Every secret value is real or freshly
+> the project — **never** hardcoded to ExampleApp. **Every secret value is real or freshly
 > generated — never a literal.** Generate JWT/DB passwords with `openssl rand`; do not paste any
 > baked credential. Missing field → detect it, don't guess.
 > See `~/varsha-kit/PROJECT-PROFILE.md`.
@@ -132,9 +132,9 @@ Secrets Agent: done
   JWT_SECRET: valid 64-char hex (generated)
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> For FamilyCall the files lived at `<project-root>/.env` and
-> `.../k8s/secrets.yaml`, the namespace was `familycall`, `FRONTEND_URL=http://localhost`, and the
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> For ExampleApp the files lived at `<project-root>/.env` and
+> `.../k8s/secrets.yaml`, the namespace was `exampleapp`, `FRONTEND_URL=http://localhost`, and the
 > services restarted were `auth-service` + `gateway`. The historic checked-in literals (a fixed
 > 64-char JWT hex and a `*_secure_pw_2024` Postgres password) are exactly what this agent must
 > **stop** emitting — generate fresh secrets per project instead.

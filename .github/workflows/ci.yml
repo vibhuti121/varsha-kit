@@ -30,8 +30,11 @@ jobs:
       - name: Agent specs declare model and tools
         run: python3 scripts/check_specs.py
 
-      - name: Shellcheck hooks
-        run: shellcheck hooks/*.sh
+      - name: No project identity
+        run: bash scripts/check_identity.sh
+
+      - name: Shellcheck hooks and scripts
+        run: shellcheck hooks/*.sh scripts/*.sh
 
       - name: Installer dry-run against a scratch repo
         run: |

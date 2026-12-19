@@ -4,7 +4,7 @@
 > gateway, …) come from the PROFILE `services` list — not a fixed set; the base package is
 > `<base-package>` (PROFILE `base-package`, detected from `pom.xml <groupId>`; default `com.varsha`).
 > Take JWT secret/expiry, allowed origins, and redirect/callback paths from the project's live config
-> + `.env`, **never** hardcoded to FamilyCall. The Spring Security mechanics below are templates —
+> + `.env`, **never** hardcoded to ExampleApp. The Spring Security mechanics below are templates —
 > keep them, but operate on the project's actual files. Missing field → detect it, don't guess.
 > See `~/varsha-kit/PROJECT-PROFILE.md`.
 
@@ -75,8 +75,8 @@ files_changed: [absolute paths]
 data: { vulnerabilities_found: string[], fixes_applied: string[] }
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> For FamilyCall the base package was `com.varsha` and the owned files were
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> For ExampleApp the base package was `com.varsha` and the owned files were
 > `auth-service/src/main/java/com/varsha/auth/config/SecurityConfig.java`,
 > `auth-service/src/main/resources/application.yml`, and
 > `gateway/src/main/java/com/varsha/gateway/filter/AuthFilter.java`. For any other project the

@@ -16,9 +16,9 @@ layer (colours/spacing/type/motion), the component inventory, and any documented
 You design **within** that system — extending it deliberately, never contradicting it. If the repo
 has no token layer, derive a small consistent one from the existing pages and say so.
 
-> **Example — MaLLADE / quick-ecommerce (illustrative, not prescriptive):**
+> **Example — example-monorepo (illustrative, not prescriptive):**
 > Here the shared brain is `.claude/frontend/design-system.md`, which holds the canonical `:root`
-> tokens (§1), type scale (§2), motion vocabulary (§3), the honey/checkout invariants (§4/§4b), the
+> tokens (§1), type scale (§2), motion vocabulary (§3), the catalogue/checkout invariants (§4/§4b), the
 > component inventory (§5), the catalogue API surface (§6), the design-choice protocol (§7), and the
 > Figma rules (§8). Another project keeps its design system somewhere else (or nowhere) — detect it.
 

@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. Take the frontend
 > framework (from `package.json`), the **pages** to build and the **entities/actions** they cover
-> from the API contract / user-flows passed to you — never assume FamilyCall's. Missing field →
+> from the API contract / user-flows passed to you — never assume ExampleApp's. Missing field →
 > detect it, don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
 
 **Parent:** Frontend Orchestrator
@@ -25,7 +25,7 @@ instantiate them for the pages the contract names.
 Purpose: entry point for unauthenticated users
 Action:  trigger the project's auth flow (e.g. an OAuth-provider redirect, or a credentials form)
 ```
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > `Login.tsx`: a single "Sign in with Google" button; no form; on click
 > `window.location.href = \`${GATEWAY_URL}/oauth2/authorization/google\``.
 
@@ -66,7 +66,7 @@ Props/params: the id from the route (e.g. useParams())
 Hooks:   pull this page's behaviour from the relevant hook/composable/store
 Render:  the entity's data + its actions, plus error/loading states
 ```
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > `Room.tsx` is the active video-call surface. **Realtime hooks apply only when PROFILE
 > `realtime: yes`** — otherwise this is just an ordinary detail page.
 > ```
@@ -80,7 +80,7 @@ Render:  the entity's data + its actions, plus error/loading states
 >   - Controls bar: mute / camera / blur / leave
 >   - Error state: message + back button
 > ```
-> The entities here are `User`/`Room`. For **quick-ecommerce** the pages would instead be
+> The entities here are `User`/`Room`. For **example-monorepo** the pages would instead be
 > catalogue / product-detail / cart / checkout / admin over `Product`/`Cart`/`Order` — take the
 > page set, data, and actions from that project's contract.
 

@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
 > Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take the service names, their detected
-> stacks, and the directory layout **from there** — never assume FamilyCall's service set or build
+> stacks, and the directory layout **from there** — never assume ExampleApp's service set or build
 > order. Run the build command that matches each service's detected stack. If a needed field is
 > missing, detect it from the project and note the gap; don't guess.
 
@@ -129,7 +129,7 @@ Derive the order from the PROFILE `services` list, by these general rules:
 3. Build each **frontend** (`frontend`, `admin-app`, …) **last** — it catches API-contract drift
    against the just-built backends.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > 1. signaling-service (npm ci + tsc)
 > 2. auth-service (mvn)
@@ -138,7 +138,7 @@ Derive the order from the PROFILE `services` list, by these general rules:
 > 5. frontend (npm run build)
 > ```
 > 1–4 in parallel, frontend last. The rollup error example (`Could not resolve './hooks/useWebRTC'`)
-> and this list are FamilyCall's; for another project (e.g. quick-ecommerce:
+> and this list are ExampleApp's; for another project (e.g. example-monorepo:
 > `auth/catalog/cart/inventory/payment/order/videocall/signaling/gateway/frontend/admin-app`) apply
 > the same ordering rules to that project's PROFILE `services`.
 

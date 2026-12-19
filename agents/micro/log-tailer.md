@@ -4,7 +4,7 @@
 **Model:** haiku
 **Single responsibility:** Fetch and summarize recent logs from one Docker container.
 
-> **Step 0:** Read the PROJECT PROFILE; take the valid service names, the compose project prefix (for container names), and the SSH host/key/deploy dir from there (or the project's infra config) — never assume FamilyCall's service set, `familycall-*` prefix, key, or IP.
+> **Step 0:** Read the PROJECT PROFILE; take the valid service names, the compose project prefix (for container names), and the SSH host/key/deploy dir from there (or the project's infra config) — never assume ExampleApp's service set, `exampleapp-*` prefix, key, or IP.
 
 ## Input
 ```
@@ -20,11 +20,11 @@ Docker Compose names containers `<project>-<service>-<n>` where `<project>` is t
 sudo docker compose -f "$COMPOSE" ps --format '{{.Name}}' <SERVICE>
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
-> gateway → familycall-gateway-1 · auth-service → familycall-auth-service-1
-> signaling-service → familycall-signaling-service-1 · coturn → familycall-coturn-1
-> caddy → familycall-caddy-1 · postgres → familycall-postgres-1 · mongodb → familycall-mongodb-1
+> gateway → exampleapp-gateway-1 · auth-service → exampleapp-auth-service-1
+> signaling-service → exampleapp-signaling-service-1 · coturn → exampleapp-coturn-1
+> caddy → exampleapp-caddy-1 · postgres → exampleapp-postgres-1 · mongodb → exampleapp-mongodb-1
 > ```
 
 ## Execution

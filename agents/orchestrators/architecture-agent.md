@@ -32,7 +32,7 @@ it (provisioning, compose, edge/TLS); Varsha/backend **writes the code**.
 - **Decide, then hand off.** You don't provision or write app code — you produce the design devops
   and backend implement.
 
-> **Example — MaLLADE / quick-ecommerce (illustrative, not prescriptive):**
+> **Example — example-monorepo (illustrative, not prescriptive):**
 > A Spring-Boot microservices platform: ~25 services with ~8 in the pilot, a gateway on `:8443`
 > serving a same-origin SPA. Its resource ladder is **T1** (JVM/compose profiles) → **T2** (heap
 > tuning) → **T3** (cgroup/memory caps) → **T4** (autoscale), each rung gated by a measured trigger.

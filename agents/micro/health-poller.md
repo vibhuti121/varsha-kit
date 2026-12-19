@@ -4,12 +4,12 @@
 **Model:** haiku
 **Single responsibility:** Poll all service /health endpoints and report which are up/down.
 
-> **Step 0:** Read the PROJECT PROFILE; take the domain/public IP, SSH host/key, deploy dir, compose file, and the service→health-endpoint map from there (or the project's `.env` / infra config) — never assume FamilyCall's `*.sslip.io` domain, IP, or service set.
+> **Step 0:** Read the PROJECT PROFILE; take the domain/public IP, SSH host/key, deploy dir, compose file, and the service→health-endpoint map from there (or the project's `.env` / infra config) — never assume ExampleApp's `example.test` domain, IP, or service set.
 
 ## Service Health Endpoints
 Build the endpoint list from the PROFILE's services + their ports/health paths. Each service that exposes a health check contributes one entry (expect 200).
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > https://$DOMAIN/         → Caddy + frontend (expect 200)
 > https://$DOMAIN/health   → gateway health (expect 200)

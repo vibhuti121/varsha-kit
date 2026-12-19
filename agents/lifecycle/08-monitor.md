@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** This lifecycle stage reads the `PROJECT PROFILE` from the run ledger.
 > Services, ports, datastores, base package, observability stack, and deploy identity come from
-> there (or live detection) — never assume FamilyCall's. Poll **every service in the PROFILE
+> there (or live detection) — never assume ExampleApp's. Poll **every service in the PROFILE
 > `services` list**; apply realtime monitoring only when PROFILE `realtime: yes`; use the PROFILE
 > `observability` stack. See `~/varsha-kit/PROJECT-PROFILE.md`.
 
@@ -76,7 +76,7 @@ Loki        → log aggregation from all pods
 Alertmanager→ route alerts to Slack / PagerDuty
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > - **signaling-service (Winston):** `transports: [Console, File('logs/signaling.log')]`; log on
 >   connect, join-room, leave-room, offer, answer, disconnect, jwt-error.
 > - **auth-service (Logback):** `<logger name="com.varsha.auth" level="INFO"/>`; log on

@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. The curl/lsof/docker
 > diagnostic templates below are generic and stay as-is — but every concrete **service name, port,
-> and health endpoint** you feed them comes from the PROFILE + live detection, never FamilyCall's.
+> and health endpoint** you feed them comes from the PROFILE + live detection, never ExampleApp's.
 > Run the realtime/WebSocket checks only if PROFILE `realtime: yes`. Missing field → detect it from
 > the project, don't guess. See `~/varsha-kit/PROJECT-PROFILE.md`.
 
@@ -93,7 +93,7 @@ For non-JVM stacks, look at that framework's auth middleware (e.g. an Express/Fa
 Build this map from the PROFILE — one row per service with its port + health endpoint. Use it to
 target the curl/lsof checks above.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 >
 > | Service | Port | Health Endpoint | Auth Required |
 > |---------|------|-----------------|---------------|
@@ -123,5 +123,5 @@ Network Evidence:
   health_<svc>:   302 → /login (auth layer blocking /health)
   gateway_routing: /api/<route> → 401 (expected — no token)
 ```
-> **Example — FamilyCall (illustrative, not prescriptive):** `port_8080: gateway`, `port_8081: auth-service`,
+> **Example — ExampleApp (illustrative, not prescriptive):** `port_8080: gateway`, `port_8081: auth-service`,
 > `port_3001: signaling-service`, `health_8082: 302 → /login`, `gateway_routing: /api/rooms → 401`.

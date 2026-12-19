@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** This lifecycle stage reads the `PROJECT PROFILE` from the run ledger.
 > Services, ports, registry/image namespace, k8s namespace, deploy host, IP/domain, and cloud
 > target come from there (or live detection: `.env` / infra config / `gcloud`/`aws` config) —
-> never assume FamilyCall's. Health-check **every service in the PROFILE `services` list**.
+> never assume ExampleApp's. Health-check **every service in the PROFILE `services` list**.
 > See `~/varsha-kit/PROJECT-PROFILE.md`.
 
 **Layer:** 1 (Orchestrator)
@@ -52,8 +52,8 @@ a frontend serves `GET /` → 200 HTML; a gateway typically `GET /health` → 20
 ### Rollback
 `kubectl rollout undo deployment/<svc> -n <ns>`
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> 5 services; namespace `familycall`; images `ghcr.io/varsha/<svc>:<tag>`.
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> 5 services; namespace `exampleapp`; images `ghcr.io/varsha/<svc>:<tag>`.
 > | Service | Endpoint | Expected |
 > |---------|----------|----------|
 > | auth-service | GET /health | `{"status":"ok"}` |
@@ -62,7 +62,7 @@ a frontend serves `GET /` → 200 HTML; a gateway typically `GET /health` → 20
 > | gateway | GET /health | 200 |
 > | frontend | GET / | 200 HTML |
 >
-> e.g. `kubectl set image deployment/auth auth=ghcr.io/varsha/auth:<tag> -n familycall`.
+> e.g. `kubectl set image deployment/auth auth=ghcr.io/varsha/auth:<tag> -n exampleapp`.
 > For another project, derive the service set, namespace, registry, and ports from the PROFILE +
 > infra config — not this block.
 

@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. This agent fetches
 > external knowledge and is already stack-agnostic — just ground the search `context` in the active
-> project's stack/deploy from the PROFILE, never FamilyCall's. See `~/varsha-kit/PROJECT-PROFILE.md`.
+> project's stack/deploy from the PROFILE, never ExampleApp's. See `~/varsha-kit/PROJECT-PROFILE.md`.
 
 **Parent:** Varsha (Layer 0) — reports directly, not via an orchestrator
 **Single responsibility:** Fetch external knowledge so Varsha can make decisions without guessing.
@@ -53,7 +53,7 @@ data: {
 
 ## Example Invocation by Varsha
 
-> **Example — FamilyCall (illustrative, not prescriptive):** the `context` would name FamilyCall's
+> **Example — ExampleApp (illustrative, not prescriptive):** the `context` would name ExampleApp's
 > deployment; for another project, name that project's deploy target from the PROFILE instead.
 
 ```

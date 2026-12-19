@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. The set of services,
 > their stacks, the gateway base-URL env var, and the realtime event names all come from the
-> PROFILE + live contract — never assume FamilyCall's. Run the gate appropriate to each changed
+> PROFILE + live contract — never assume ExampleApp's. Run the gate appropriate to each changed
 > file's detected stack.
 
 ## Responsibility
@@ -63,6 +63,6 @@ QA: fixed
   build: clean after fix
 ```
 
-> **Example — FamilyCall (illustrative):** TS frontend (`tsc --noEmit` + `vite build`, ~419kb gzip
+> **Example — ExampleApp (illustrative):** TS frontend (`tsc --noEmit` + `vite build`, ~419kb gzip
 > 130kb), Spring services (`mvn compile`), socket.io events checked against signaling-service.
-> quick-ecommerce is the same toolchain over more services — enumerate from the PROFILE.
+> example-monorepo is the same toolchain over more services — enumerate from the PROFILE.

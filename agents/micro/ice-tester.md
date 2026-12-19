@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (see
 > `~/varsha-kit/PROJECT-PROFILE.md`). Take the TURN host/IP, port, user, realm, and secret **from
-> the project's `.env` / infra config** — never assume FamilyCall's. Missing field → detect it,
+> the project's `.env` / infra config** — never assume ExampleApp's. Missing field → detect it,
 > don't guess.
 >
 > **Activation gate:** Activate only when PROFILE `realtime: yes` (evidence: `coturn/` dir,
@@ -49,8 +49,8 @@ Open: `https://webrtc.github.io/samples/src/content/peerconnection/trickle-ice/`
 Add: `turn:<TURN_HOST>:3478` with the project's TURN username/credential
 Expect: `relay` candidates to appear (not just `host`/`srflx`)
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> step 2 `-u familycall`; step 3 logs `relay <SERVER_PRIVATE_IP> initialization done` /
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> step 2 `-u exampleapp`; step 3 logs `relay <SERVER_PRIVATE_IP> initialization done` /
 > `external-ip=<SERVER_PUBLIC_IP>/<SERVER_PRIVATE_IP>`; step 4 `turn:<SERVER_PUBLIC_IP>:3478`. Substitute your
 > project's detected host, IPs, and TURN user.
 

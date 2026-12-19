@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
 > Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take the target service name, its
 > detected stack, the base package, and the **permitted paths from the contract/gateway config** —
-> never assume FamilyCall's service set or routes. If a needed field is missing, detect it from the
+> never assume ExampleApp's service set or routes. If a needed field is missing, detect it from the
 > project and note the gap; don't guess.
 
 **Parent:** Backend Orchestrator
@@ -59,7 +59,7 @@ public class SecurityConfig {
 
 ## OAuth2SuccessHandler Template (JVM/Spring, OAuth services only)
 The identity entity (`User`), external-id claim (`sub`/`googleId`), and the
-`${app.frontend-url}/auth/callback?token=` redirect below are the FamilyCall example — replace the
+`${app.frontend-url}/auth/callback?token=` redirect below are the ExampleApp example — replace the
 entity, the provider's claim names, and the callback path with the project's contract values.
 ```java
 @Component
@@ -143,10 +143,10 @@ Files written:
 For Node / other stacks, write the equivalent security/middleware + error-handler files in the
 project's layout (e.g. `src/middleware/auth.ts`, `src/middleware/errorHandler.ts`).
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> These templates were baked for FamilyCall: the auth-service permits `/health` + `/auth/validate`
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> These templates were baked for ExampleApp: the auth-service permits `/health` + `/auth/validate`
 > and runs `.oauth2Login()`; its `OAuth2SuccessHandler` does find-or-create on `User.googleId` (from
 > the Google `sub` claim), mints a JWT, and redirects to `${app.frontend-url}/auth/callback?token=`.
-> For another project (e.g. quick-ecommerce) the same SecurityConfig + handler + advice shapes hold
+> For another project (e.g. example-monorepo) the same SecurityConfig + handler + advice shapes hold
 > with that project's permitted paths, identity entity, and callback URL — read them from the
 > contract + gateway config, not from this block.

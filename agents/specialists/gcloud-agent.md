@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. Take the GCP project
 > id, auth account, region, cluster/service-account names, and app name from the project's infra
 > config + live cloud CLI (`gcloud config get-value project`, `gcloud auth list`) — **never**
-> hardcoded to FamilyCall. Only act when PROFILE `deploy.cloud = gcp`; if the cloud is `aws`/`oci`/
+> hardcoded to ExampleApp. Only act when PROFILE `deploy.cloud = gcp`; if the cloud is `aws`/`oci`/
 > `none`, this agent is dormant. Missing field → detect it, don't guess.
 > See `~/varsha-kit/PROJECT-PROFILE.md`.
 
@@ -119,8 +119,8 @@ GCloud Agent: blocked
   next: complete 2FA setup in browser, then re-run
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> For FamilyCall these resolved to: project id `<gcp-project>`, project number `<gcp-project-number>`,
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> For ExampleApp these resolved to: project id `<gcp-project>`, project number `<gcp-project-number>`,
 > auth account `<your-cloud-account>`, region `us-central1`, cluster `<cluster-name>`,
 > service account `<deploy-sa>@<gcp-project>.iam.gserviceaccount.com`. For any other
 > project all of these change — read them live, never copy these literals.

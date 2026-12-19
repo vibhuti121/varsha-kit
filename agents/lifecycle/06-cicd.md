@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** This lifecycle stage reads the `PROJECT PROFILE` from the run ledger.
 > Services, stacks, ports, registry/image namespace, secrets, and deploy identity come from there
-> (or live detection) — never assume FamilyCall's. Generate one test + build-image stage **per
+> (or live detection) — never assume ExampleApp's. Generate one test + build-image stage **per
 > service in the PROFILE `services` list**, keyed to its stack. See `~/varsha-kit/PROJECT-PROFILE.md`.
 
 **Layer:** 1 (Orchestrator)
@@ -33,7 +33,7 @@ Checkout
         └─► Phase 2: kubectl set image + rollout status
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > Test:  signaling-service: npm ci && npm run test:ci · auth-service: mvn test ·
 >        room-service: mvn test · frontend: npm ci && tsc --noEmit
@@ -72,7 +72,7 @@ not a fixed list. Common categories — name them per the project's actual integ
 | Test reports | per-stack (e.g. `*/target/surefire-reports/*.xml`, `<node-svc>/coverage/junit.xml`) |
 | Docker images | `<registry>/<image-namespace>/*:<tag>` |
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > Image format: ghcr.io/varsha/<service>:<git-sha-short>
 > CI secrets:   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, JWT_SECRET, GHCR_TOKEN; env DEPLOY_HOST

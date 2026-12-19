@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
 > Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take service names, ports, base
 > package, entities, realtime files, and deploy identity **from there or from live detection** —
-> never assume FamilyCall's values. If a needed field is missing, detect it from the project and
+> never assume ExampleApp's values. If a needed field is missing, detect it from the project and
 > note the gap; don't guess.
 >
 > **Activation gate:** Activate only when PROFILE `realtime: yes` (evidence: a `coturn/` dir, a
@@ -14,8 +14,8 @@
 ## Responsibility
 Own all real-time features for a project that HAS them: WebRTC peer connections, Socket.io
 signaling, TURN/STUN config, and live room/session state. When PROFILE `realtime: yes`, any
-real-time bug or feature gets routed here. Realtime is a core capability (FamilyCall uses it for
-live video; quick-ecommerce uses it for `videocall-service` + coturn + signaling) — but it is
+real-time bug or feature gets routed here. Realtime is a core capability (ExampleApp uses it for
+live video; example-monorepo uses it for `videocall-service` + coturn + signaling) — but it is
 **conditional on detection**, not assumed.
 
 ## Input
@@ -56,11 +56,11 @@ context: { session_id?, error?, browser?, network? }   ← session/room id named
 > PROFILE + the contract passed to you, not from baked names. Use the project's real realtime
 > surface.
 >
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > WebRTC Agent → `frontend/src/hooks/useWebRTC.ts`, `frontend/src/config.ts` (ICE_SERVERS),
 > `Room.tsx`; WebSocket Agent → `signaling-service/src/handlers/signaling.ts`; TURN Agent →
 > `coturn/turnserver.conf`; RoomManager Agent → `signaling-service/src/roomManager.ts` (entity
-> `Room`, key `roomId`). For **quick-ecommerce** the same roles apply over its `videocall-service`
+> `Room`, key `roomId`). For **example-monorepo** the same roles apply over its `videocall-service`
 > + `signaling` + coturn surface — read the actual file/entity names from the contract.
 
 ## Spawn Order
@@ -80,7 +80,7 @@ Realtime Orchestrator
 The project's realtime surface, in its own file layout: the live-session state module + its test,
 the signaling handler, the WebRTC hook, the ICE config, and the coturn config (if a TURN change).
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > Files:
 >   signaling-service/src/roomManager.ts
@@ -107,7 +107,7 @@ socket.connect
               └─► ontrack fires → media stream in peer state
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > socket.connect
 >   └─► emit join-room(roomId)

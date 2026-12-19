@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
 > Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take service names, ports, base
 > package, entities, and deploy identity **from there or from live detection** — never assume
-> FamilyCall's values. If a needed field is missing, detect it from the project and note the gap;
+> ExampleApp's values. If a needed field is missing, detect it from the project and note the gap;
 > don't guess.
 
 ## Resilience standard — load `resilient-service` FIRST (before any sub-agent)
@@ -80,7 +80,7 @@ from a baked map. The general jobs every backend has:
 Read the actual routes from the gateway config + controllers and confirm front-to-back alignment
 (this is the Contract Agent's job under QA).
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > service_name: auth-service | room-service | signaling-service | gateway
 > base-package: com.varsha
@@ -92,6 +92,6 @@ Read the actual routes from the gateway config + controllers and confirm front-t
 > gateway routes:    /oauth2/**,/login/** → auth (no auth); /auth/** → auth (filter, skip /callback);
 >                    /api/rooms/** → room (auth → X-User-Id); /socket.io/** → signaling (WS proxy)
 > ```
-> For **quick-ecommerce** the same shape holds with services
+> For **example-monorepo** the same shape holds with services
 > `auth/catalog/cart/inventory/payment/order/videocall/signaling/gateway` and entities
 > `Product/Cart/Order/…` — read them from the PROFILE + contract, not from this block.

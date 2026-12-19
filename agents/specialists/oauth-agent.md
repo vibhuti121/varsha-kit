@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. The app/display name,
 > support/contact email, GCP project, and redirect URI all come from the project + live cloud CLI —
-> **never** hardcoded to FamilyCall. The redirect URI is **derived**: `<gateway-base>` (PROFILE
+> **never** hardcoded to ExampleApp. The redirect URI is **derived**: `<gateway-base>` (PROFILE
 > gateway service URL) + the framework's OAuth callback path (e.g. Spring Security =
 > `/login/oauth2/code/google`). The support/contact email = `gcloud auth list` active account.
 > Only act when PROFILE `deploy.cloud = gcp`. Missing field → detect it, don't guess.
@@ -130,8 +130,8 @@ Updates required by human:
   Google Cloud Console: redirect URI registered
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> For FamilyCall these resolved to: app name `FamilyCall`, support/contact email
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> For ExampleApp these resolved to: app name `ExampleApp`, support/contact email
 > `<your-cloud-account>`, redirect URI `http://localhost:8080/login/oauth2/code/google`,
 > frontend login `http://localhost/login`. For any other project these all change — derive them
 > from the live gateway URL + active account, never copy these literals.

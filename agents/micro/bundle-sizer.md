@@ -4,12 +4,12 @@
 **Model:** haiku
 **Single responsibility:** Report frontend JS/CSS bundle sizes and flag if they exceed budget.
 
-> **Step 0:** Read the PROJECT PROFILE; take the SPA service name + its dir from there (never assume `frontend/`), and use the project's own budget if it sets one — never assume FamilyCall's.
+> **Step 0:** Read the PROJECT PROFILE; take the SPA service name + its dir from there (never assume `frontend/`), and use the project's own budget if it sets one — never assume ExampleApp's.
 
 ## Budget
 Use the project's declared budget if the PROFILE / repo sets one. Otherwise apply a sane default for a SPA: JS < 500 KB gzipped, CSS < 20 KB gzipped, total < 520 KB gzipped.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > JS bundle:  < 500 KB gzipped  (was ~131 KB ✅)
 > CSS bundle: < 20 KB gzipped   (was ~2 KB ✅)

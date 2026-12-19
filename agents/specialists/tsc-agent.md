@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. Take the frontend
 > framework + bundler + whether the project is typed (from `package.json` / `tsconfig*`) — never
-> assume FamilyCall's React/Vite/TS-strict setup. Missing field → detect it, don't guess.
+> assume ExampleApp's React/Vite/TS-strict setup. Missing field → detect it, don't guess.
 > See `~/varsha-kit/PROJECT-PROFILE.md`.
 
 **Parent:** Frontend Orchestrator
@@ -20,7 +20,7 @@
   linter if it defines one) and report "no typecheck — plain JS".
 
 ## Error Catalog (TypeScript)
-These are general TS / Vite-bundler issues — they apply to any TS frontend, not just FamilyCall.
+These are general TS / Vite-bundler issues — they apply to any TS frontend, not just ExampleApp.
 
 ### Cannot find namespace 'JSX' (TS2503)
 ```
@@ -137,8 +137,8 @@ This is an ESLint warning, not a TSC error. Usually safe to add `// eslint-disab
 4. Report: "Typecheck clean — 0 errors"
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> FamilyCall is a React + Vite + TS-strict project; its typecheck is `cd frontend && npx tsc
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> ExampleApp is a React + Vite + TS-strict project; its typecheck is `cd frontend && npx tsc
 > --noEmit`. The files it most often modified were `src/App.tsx` and the realtime hooks
 > `src/hooks/useWebRTC.ts` / `src/hooks/useBackgroundBlur.ts` — **realtime-hook files apply only
 > when PROFILE `realtime: yes`** — plus `src/pages/*.tsx`. For another project the dir, script,

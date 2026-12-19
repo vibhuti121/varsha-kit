@@ -30,11 +30,11 @@ done."** A clean build is necessary, not sufficient.
 6. **Regression smoke + invariant re-check.** Run the project's smoke path; on any change to a
    state-changing surface, re-verify the project's **domain invariants** still hold.
 
-> **Example — MaLLADE / quick-ecommerce (illustrative, not prescriptive):**
+> **Example — example-monorepo (illustrative, not prescriptive):**
 > Build gate = `cd frontend && npm run build`. Served-bundle truth =
 > `docker compose up -d --build frontend gateway`, then grep the bundle the gateway serves on `:8443`
 > for the new marker. Screenshots via `capture.mjs` / Playwright; a `fullstack-smoke.sh` covers the
-> regression path. Invariant re-check = honey-not-buyable + the guest→login checkout gate on any cart
+> regression path. Invariant re-check = teaser-category-not-buyable + the guest→login checkout gate on any cart
 > change. Another project's build command, serving model, URL, harness, and invariants differ — take
 > them from its PROFILE.
 

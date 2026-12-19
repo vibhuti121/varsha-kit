@@ -2,8 +2,8 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (see
 > `~/varsha-kit/PROJECT-PROFILE.md`). Take the signaling-service path, the live-session module name,
-> and the session entity (FamilyCall: `Room`/`roomId`) **from there or from live detection** —
-> never assume FamilyCall's. Missing field → detect it, don't guess.
+> and the session entity (ExampleApp: `Room`/`roomId`) **from there or from live detection** —
+> never assume ExampleApp's. Missing field → detect it, don't guess.
 >
 > **Activation gate:** Activate only when PROFILE `realtime: yes` (evidence: `coturn/` dir,
 > `socket.io` dep, `RTCPeerConnection` in src, a `*videocall*`/`*signaling*` service). **Dormant
@@ -12,21 +12,21 @@
 **Parent:** Realtime Orchestrator
 **Model:** sonnet
 **Single responsibility:** Maintain the project's live-session state module — the single source of
-truth for live realtime session state in the signaling service (FamilyCall: `roomManager.ts`,
+truth for live realtime session state in the signaling service (ExampleApp: `roomManager.ts`,
 sessions keyed by `roomId`).
 
 ## File I Own
 The project's live-session state module + its test file, named in the contract / PROFILE. Operate
 on the project's actual realtime files.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > signaling-service/src/roomManager.ts
 > signaling-service/src/__tests__/roomManager.test.ts
 > ```
 
 ## State Machine (the HOW — keep regardless of project)
-`sessionId` is the project's actual session key (FamilyCall: `roomId`); the dedup/limit/cleanup
+`sessionId` is the project's actual session key (ExampleApp: `roomId`); the dedup/limit/cleanup
 logic is identical for any realtime session store.
 ```
 sessions: Map<sessionId, Participant[]>
@@ -45,7 +45,7 @@ findSessionBySocket(socketId) → sessionId | null
 clear() → wipe all (tests only)
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > the map is `rooms: Map<roomId, Participant[]>` with methods `join(roomId, …)`, `leave(roomId, …)`,
 > `getOthers(roomId, …)`, `findRoomBySocket(socketId) → roomId | null`.
 
@@ -67,7 +67,7 @@ export interface JoinResult {
 }
 
 // 2. Implement in join()
-// 3. Add test case in the module's test file (FamilyCall: __tests__/roomManager.test.ts)
+// 3. Add test case in the module's test file (ExampleApp: __tests__/roomManager.test.ts)
 // 4. Update the signaling handler to handle the new result field
 ```
 
@@ -75,6 +75,6 @@ export interface JoinResult {
 ```
 status: done | failed
 files_changed: [ <the project's live-session module>, <its test file> ]
-  // e.g. (FamilyCall) signaling-service/src/roomManager.ts + .../__tests__/roomManager.test.ts
+  // e.g. (ExampleApp) signaling-service/src/roomManager.ts + .../__tests__/roomManager.test.ts
 data: { tests_added: number, tests_passing: number }
 ```

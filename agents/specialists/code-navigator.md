@@ -20,7 +20,7 @@ If the project maintains a codemap, read it **before touching source**, in order
 
 If the project has **no** codemap, skip straight to source navigation (below) and say so.
 
-> **Example — MaLLADE / quick-ecommerce (illustrative, not prescriptive):**
+> **Example — example-monorepo (illustrative, not prescriptive):**
 > There the map lives at `.claude/codemap/{codemap-L0-orientation,codemap-L1-symbols,
 > codemap-L2-concerns}.md` for a Spring-Boot microservices repo, and `/codemap refresh` rebuilds it.
 > The L0 manifest records a `built-at-SHA`; if it ≠ `git rev-parse HEAD` you warn the answer may be

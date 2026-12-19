@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (see
 > `~/varsha-kit/PROJECT-PROFILE.md`). Take the realtime file names, ICE/TURN identity, and base
-> package **from there or from live detection** — never assume FamilyCall's. Missing field → detect
+> package **from there or from live detection** — never assume ExampleApp's. Missing field → detect
 > it, don't guess.
 >
 > **Activation gate:** Activate only when PROFILE `realtime: yes` (evidence: `coturn/` dir,
@@ -29,7 +29,7 @@ feature_spec: {
 The project's WebRTC hook (primary) and its ICE-config file — both named in the contract / PROFILE,
 not hardcoded. Operate on the project's actual realtime files.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > frontend/src/hooks/useWebRTC.ts   ← primary
 > frontend/src/config.ts             ← ICE_SERVERS config
@@ -60,6 +60,6 @@ export const ICE_SERVERS: RTCIceServer[] = [
 ## Output
 ```
 status: done | blocked | failed
-files_changed: [<the project's WebRTC hook>]   // e.g. (FamilyCall) frontend/src/hooks/useWebRTC.ts
+files_changed: [<the project's WebRTC hook>]   // e.g. (ExampleApp) frontend/src/hooks/useWebRTC.ts
 data: { new_exports: string[] }  // new state/functions added to return value
 ```

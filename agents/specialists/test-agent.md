@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
 > Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take the target service name, its
 > detected stack, the base package, and the **entities/routes under test from the API contract** —
-> never assume FamilyCall's `Room`/`User`. If a needed field is missing, detect it from the project
+> never assume ExampleApp's `Room`/`User`. If a needed field is missing, detect it from the project
 > and note the gap; don't guess.
 
 **Parent:** Backend Orchestrator / QA Orchestrator
@@ -13,7 +13,7 @@
 Pick the test framework by the PROFILE's stack for this service. **If JVM/Spring** → JUnit + Mockito
 + `@WebMvcTest` slices (below). **If Node** → Jest/Vitest (the signaling example below). **Otherwise**
 detect the idiom (Python: pytest; Go: `testing`) and mirror these test shapes. Name the test classes
-and assertions from the contract's entities — the `Room`/`User` cases below are FamilyCall's.
+and assertions from the contract's entities — the `Room`/`User` cases below are ExampleApp's.
 
 ## Spring Boot Test Patterns (JVM/Spring)
 
@@ -231,10 +231,10 @@ Files written:
 For a Node service: `src/test/__tests__/*.test.ts` (or the project's test dir). For other stacks,
 use the conventional test layout (pytest `tests/`, Go `_test.go` beside source).
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
-> The concrete cases above were written for FamilyCall: `RoomControllerTest` /
+> **Example — ExampleApp (illustrative, not prescriptive):**
+> The concrete cases above were written for ExampleApp: `RoomControllerTest` /
 > `RoomServiceTest` (room-service), `JwtServiceTest` (auth-service), and the Jest
 > `server.test.ts` (signaling-service, events join/offer/answer/leave). For another project (e.g.
-> quick-ecommerce) the same slice/unit/realtime test shapes apply to `CartController`,
+> example-monorepo) the same slice/unit/realtime test shapes apply to `CartController`,
 > `OrderService`, the payment token service, etc. — read the classes, routes and events under test
 > from the contract + PROFILE, not from this block.

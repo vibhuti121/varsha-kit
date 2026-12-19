@@ -3,7 +3,7 @@
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` block from the run ledger (produced by
 > Varsha at Step 0 — see `~/varsha-kit/PROJECT-PROFILE.md`). Take the instance name, region,
 > public IP, domain, and required ports **from the project's infra config / `.env` / `aws configure`
-> or live detection** — never assume FamilyCall's values. If a needed field is missing, detect it
+> or live detection** — never assume ExampleApp's values. If a needed field is missing, detect it
 > from the project (or read it live) and note the gap; don't guess.
 
 **Parent:** Infra Orchestrator
@@ -63,13 +63,13 @@ Derive the port set from the PROFILE `services` (their `ports:`/`expose:` in com
 deploy edge (Caddy/nginx) and — only when PROFILE `realtime: yes` — the TURN handshake + relay range.
 Open SSH (22) and the HTTP/HTTPS edge for any web deploy; add UDP/TCP ranges per the detected stack.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
-> instance_name: FAMILYCALL
+> instance_name: EXAMPLEAPP
 > region:        ap-south-1
 > public IP:     <SERVER_PUBLIC_IP>
-> domain:        *.sslip.io
-> key-pair:      familycall-deploy   (public key ~/.ssh/<deploy-key>.pub)
+> domain:        example.test
+> key-pair:      exampleapp-deploy   (public key ~/.ssh/<deploy-key>.pub)
 > ```
 > | Port | Protocol | Service |
 > |------|----------|---------|

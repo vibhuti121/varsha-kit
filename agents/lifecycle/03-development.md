@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** This lifecycle stage reads the `PROJECT PROFILE` from the run ledger.
 > Services, stacks, ports, entities, base package, and deploy identity come from there (or live
-> detection) — never assume FamilyCall's. Spawn one backend/frontend/realtime sub-tree **per
+> detection) — never assume ExampleApp's. Spawn one backend/frontend/realtime sub-tree **per
 > service in the PROFILE `services` list**, in that service's detected stack. See
 > `~/varsha-kit/PROJECT-PROFILE.md`.
 
@@ -70,7 +70,7 @@ Run the build/typecheck appropriate to **each service's detected stack** — det
 - **Go** → `go build ./...`; **Python** → `pytest`/`ruff`/`mypy`
 - All health endpoints respond
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > Services `auth-service`, `room-service`, `signaling-service`, `gateway`, `frontend`;
 > base package `com.varsha`; entities `User`/`Room`; frontend pages Login/Home/Room/Callback;
 > hooks `useWebRTC`/`useBackgroundBlur`; signaling state `roomManager.ts`. Gates: `tsc --noEmit`

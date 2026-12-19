@@ -2,7 +2,7 @@
 
 > **Step 0 (read profile):** Read the `PROJECT PROFILE` from the run ledger. The set of backend
 > services, the gateway base-URL env var, the entities/routes, and the realtime event names all come
-> from the PROFILE + the live API contract passed to you — never assume FamilyCall's. Enumerate the
+> from the PROFILE + the live API contract passed to you — never assume ExampleApp's. Enumerate the
 > frontend dir, the backend services, and the signaling service (if PROFILE `realtime: yes`) from the
 > PROFILE. Missing field → detect it from the project, don't guess.
 > See `~/varsha-kit/PROJECT-PROFILE.md`.
@@ -20,7 +20,7 @@ backend services named in the PROFILE, and that the HTTP method, path, and reque
 match the **API contract passed to you**. Drive the entity and route names from that contract — not
 from a fixed `User`/`Room` set.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 >
 > | Frontend call | Expected backend route | Status |
 > |---|---|---|
@@ -30,7 +30,7 @@ from a fixed `User`/`Room` set.
 > | `GET ${GATEWAY_URL}/auth/me` | `AuthController @GetMapping("/auth/me")` | ✅ aligned |
 > | `${GATEWAY_URL}/oauth2/authorization/google` redirect | Spring Security OAuth2 login endpoint | ✅ aligned |
 >
-> For quick-ecommerce the same check runs over Product/Cart/Order routes against catalog/cart/order
+> For example-monorepo the same check runs over Product/Cart/Order routes against catalog/cart/order
 > services — discover the routes from that project's contract.
 
 ### Realtime / Socket Contracts
@@ -40,7 +40,7 @@ Run this section **only if PROFILE `realtime: yes`**, against the project's actu
 to a `socket.on('event')` handler, every client `on('event')` to a server emission, and check the
 payload shapes. The event names come from the project's code — not from a baked list.
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 >
 > | Frontend emit | Frontend listens-on | Backend handles (signaling-service) | Backend emits |
 > |---|---|---|---|
@@ -112,7 +112,7 @@ FIX: Check the entity's @Id field name. If it's 'id', Jackson serializes as 'id'
      Never rename entity fields — update the frontend access instead.
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):** frontend expects `room.id` but the
+> **Example — ExampleApp (illustrative, not prescriptive):** frontend expects `room.id` but the
 > controller returns `room.roomId`. Same rule: align the frontend to the entity's serialized field.
 
 ### Missing relay field (realtime; only if PROFILE realtime: yes)
@@ -122,7 +122,7 @@ MISMATCH: client's '<event>' handler expects an extra field (e.g. the origin soc
 FIX in the signaling handler: include the missing field on the forwarded emit.
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):** the `offer` handler expects
+> **Example — ExampleApp (illustrative, not prescriptive):** the `offer` handler expects
 > `{sdp, fromSocketId}` but the server relays `{sdp, targetSocketId}`. Fix in `signaling.ts`:
 > ```
 > socket.on('offer', ({ targetSocketId, sdp }) => {
@@ -137,7 +137,7 @@ The gateway config must route every frontend-called path to its owning service (
 A missing route means the gateway returns 404 and the frontend shows a "can't reach the backend"
 style error. The route-config shape depends on the gateway's stack.
 
-> **Example — FamilyCall (illustrative, not prescriptive):** a Spring Cloud Gateway `application.yml`:
+> **Example — ExampleApp (illustrative, not prescriptive):** a Spring Cloud Gateway `application.yml`:
 > ```yaml
 > spring:
 >   cloud:
@@ -175,7 +175,7 @@ contracts: MISMATCH
   FIX applied: <signaling>/src/<handler-file>:<line>
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > contracts: MISMATCH
 >   socket: server emits 'offer' with targetSocketId — should be fromSocketId
@@ -194,7 +194,7 @@ Resolve these from the PROFILE / live project layout:
 <gateway>/<route config>         ← routing rules
 ```
 
-> **Example — FamilyCall (illustrative, not prescriptive):**
+> **Example — ExampleApp (illustrative, not prescriptive):**
 > ```
 > frontend/src/config.ts                          ← GATEWAY_URL
 > frontend/src/pages/Home.tsx                     ← REST calls
