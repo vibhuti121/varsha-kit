@@ -59,6 +59,15 @@ These were in the original 338-line command and are **gone** from the 119-line v
 - Agent specs carry illustrative example text from the projects they were written against. It is
   marked as illustrative and is not functional — but read a spec before trusting it in a new stack.
 
+## Known gaps
+
+- The **8 SDLC phase playbooks** in `docs/lifecycle/` are documentation, not agents: nothing in the
+  kit can spawn them. Five of the eight overlap an agent that already installs. See
+  `docs/lifecycle/README.md` for the open design question.
+- `hooks-agent` is named as though it writes React hooks generally; it only writes realtime media
+  hooks, and lives in `agents/optional/realtime/`. Renaming it would change its `name:`, which a
+  project routing table may reference.
+
 ## Non-goals
 
 - Not a replacement for Claude Code's native agent selection.

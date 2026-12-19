@@ -78,21 +78,11 @@ def main() -> int:
 
     specs = {ROOT / n["spec"] for n in nodes if n.get("spec")}
     on_disk = {p for p in (ROOT / "agents").rglob("*.md") if p.name != "AGENT_SYSTEM.md"}
-    known_orphans = {
-        ROOT / line.strip()
-        for line in (ROOT / "scripts" / "known_orphans.txt").read_text().splitlines()
-        if line.strip() and not line.startswith("#")
-    }
-    orphans = on_disk - specs
-    for orphan in sorted(orphans - known_orphans):
-        err(f"spec file not referenced by any node: {orphan.relative_to(ROOT)}")
-    for stale in sorted(known_orphans - orphans):
-        err(f"known_orphans.txt lists `{stale.relative_to(ROOT)}`, which is no longer an orphan "
-            f"- delete the line")
-    if orphans & known_orphans:
-        n = len(orphans & known_orphans)
-        print(f"warn  {n} spec file(s) are a tracked gap: they do not install "
-              f"(see scripts/known_orphans.txt)")
+    # Everything under agents/ is a spec and must be reachable from the graph. Prose that is
+    # not an agent belongs in docs/, not here.
+    for orphan in sorted(on_disk - specs):
+        err(f"spec file not referenced by any node: {orphan.relative_to(ROOT)} "
+            f"- wire it into graph.json, or move it to docs/ if it is not an agent")
 
     if errors:
         for e in errors:
