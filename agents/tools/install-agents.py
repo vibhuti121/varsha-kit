@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""
+install-agents.py — Generate spawnable Claude Code subagents from the Varsha graph.
+
+The kit's SSOT agent files (~/varsha-kit/agents/{orchestrators,specialists,micro}/*.md) are
+deliberately frontmatter-FREE so they read as plain prose specs. Claude Code, however, only
+discovers and SPAWNS a markdown file as a subagent if it has YAML frontmatter (name/description,
+optional model/tools). This script reads graph.json (the structured SSOT), and for every node that
+points at a spec file it:
+
+  1. reads the kit spec file,
+  2. PREPENDS generated frontmatter derived from the node (name/description/model/tools),
+  3. writes the result as a COPY under the TARGET repo's .claude/agents/, mirroring the kit's
+     orchestrators/ specialists/ micro/ tree (identity = `name:`, not path — subfolders are fine).
+
+The SSOT files are never mutated. Frontmatter lives only in the per-project install.
+
+Spawn grants: an orchestrator can spawn its children only if its tools list includes Agent.
+We emit plain `Agent` for any node with reportees, and plain tools for leaf agents (they are
+read-only researchers per the graph's file_writing rule — only Varsha writes files).
+
+NOTE (changed): earlier versions emitted `Agent(child1,child2,...)`. Claude Code does NOT honour a
+parenthesised reportee list — at best it is ignored, and it may be read as an unknown tool name, in
+which case the orchestrator gets no Agent tool and cannot spawn at all. Containment is expressed by
+the `tools:` allowlist (which IS enforced) and the reportee list in `description:`, not by Agent(...).
+
+Usage:
+  python3 install-agents.py <project-root>
+  python3 install-agents.py /path/to/repo --dry-run
+
+Re-running overwrites the generated copies (idempotent). Names are asserted unique within the
+batch and checked against ~/.claude/agents/ (a collision there would silently drop one agent).
+"""
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+KIT_ROOT = Path(__file__).resolve().parent.parent          # ~/varsha-kit/agents
+GRAPH = KIT_ROOT / "graph.json"
+USER_AGENTS = Path.home() / ".claude" / "agents"
+
+# Nodes whose generic agent must DEFER to a hand-tuned project agent: append a fallback clause to
+# the description so Claude Code's auto-delegation prefers the project agent of the same domain.
+FALLBACK = {
+    "frontend-orchestrator": (
+        " FALLBACK ONLY for storefront / UI / .tsx / React / Vite work — PREFER the project's "
+        "fe-lead when one exists; spawn this only if no tuned project frontend agent is present."
+    ),
+    "devops-orchestrator": (
+        " FALLBACK ONLY for deploy / docker-compose / prod work — PREFER the project's devops "
+        "agent when one exists; spawn this only if no tuned project deploy agent is present."
+    ),
+}
+
+
+def yaml_escape(s: str) -> str:
+    """One-line scalar safe for a `key: value` line — collapse whitespace, quote if needed."""
+    s = re.sub(r"\s+", " ", s).strip()
+    if any(c in s for c in ':#') or s.startswith(("'", '"', '-', '[', '{', '*', '&', '!', '|', '>')):
+        return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
+    return s
+
+
+def pick_model(node: dict) -> str:
+    """Model tiering: honor an explicit graph hint, else derive by role.
+    micro/ -> haiku; problem-solver/security/migration -> opus; else sonnet."""
+    if node.get("model"):
+        return node["model"]
+    if "/micro/" in node.get("spec", ""):
+        return "haiku"
+    if node["id"] in {"problem-solver", "security-agent", "migration-agent"}:
+        return "opus"
+    return "sonnet"
+
+
+def build_frontmatter(node: dict) -> str:
+    nid = node["id"]
+    role = node.get("role", "").rstrip(". ")
+    trigger = node.get("trigger", "").rstrip(". ")
+    reportees = node.get("reportees", []) or []
+
+    desc = f"{role}. Trigger: {trigger}."
+    if reportees:
+        desc += f" Spawns {', '.join(reportees)}."
+    desc += FALLBACK.get(nid, "")
+
+    tools = list(node.get("tools", []) or [])
+    if reportees:
+        tools.append("Agent")
+
+    lines = ["---", f"name: {nid}", f"description: {yaml_escape(desc)}"]
+    lines.append(f"model: {pick_model(node)}")
+    if tools:
+        lines.append(f"tools: {', '.join(tools)}")
+    lines.append("---")
+    return "\n".join(lines) + "\n\n"
+
+
+def has_agent_grant(node: dict) -> str:
+    r = node.get("reportees") or []
+    return f"Agent (-> {len(r)} reportees)" if r else "—"
+
+
+def existing_user_agent_names() -> set:
+    names = set()
+    if not USER_AGENTS.is_dir():
+        return names
+    for f in USER_AGENTS.rglob("*.md"):
+        try:
+            head = f.read_text(errors="ignore")[:2000]
+        except Exception:
+            continue
+        m = re.search(r"^name:\s*(.+)$", head, re.MULTILINE)
+        if m:
+            names.add(m.group(1).strip())
+    return names
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Install Varsha kit agents into a target repo.")
+    ap.add_argument("target", help="Target repo root (installs into <target>/.claude/agents/)")
+    ap.add_argument("--dry-run", action="store_true", help="Report only; write nothing")
+    args = ap.parse_args()
+
+    target = Path(args.target).expanduser().resolve()
+    if not target.is_dir():
+        sys.exit(f"ERROR: target repo not found: {target}")
+
+    graph = json.loads(GRAPH.read_text())
+    nodes = [n for n in graph["nodes"] if n.get("spec")]
+
+    # within-batch uniqueness
+    ids = [n["id"] for n in nodes]
+    dupes = {i for i in ids if ids.count(i) > 1}
+    if dupes:
+        sys.exit(f"ERROR: duplicate node ids in graph: {sorted(dupes)}")
+
+    # collision with user-level agents (would silently drop one)
+    user_names = existing_user_agent_names()
+    clashes = sorted(set(ids) & user_names)
+    if clashes:
+        print(f"WARNING: kit names also exist in ~/.claude/agents/ (project copy wins for cwd, "
+              f"but verify): {clashes}\n")
+
+    dest_root = target / ".claude" / "agents"
+    rows = []
+    written = 0
+    for node in nodes:
+        spec_rel = node["spec"]                       # e.g. agents/orchestrators/backend-orchestrator.md
+        src = (KIT_ROOT.parent / spec_rel).resolve()  # KIT_ROOT.parent == ~/varsha-kit
+        if not src.is_file():
+            print(f"WARNING: spec missing on disk, skipped: {spec_rel}")
+            continue
+        sub_rel = Path(spec_rel).relative_to("agents") # orchestrators/backend-orchestrator.md
+        dest = dest_root / sub_rel
+
+        body = src.read_text()
+        if body.lstrip().startswith("---"):
+            print(f"WARNING: SSOT file already has frontmatter (skipped to protect SSOT): {spec_rel}")
+            continue
+        content = build_frontmatter(node) + body
+
+        if not args.dry_run:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(content)
+            written += 1
+        rows.append((node["id"], pick_model(node), has_agent_grant(node),
+                     str(sub_rel.parent)))
+
+    # summary
+    rows.sort(key=lambda r: (r[3], r[0]))
+    w = max((len(r[0]) for r in rows), default=4)
+    print(f"{'AGENT'.ljust(w)}  {'MODEL':8}  {'SPAWN-GRANT':40}  FOLDER")
+    print("-" * (w + 2 + 8 + 2 + 40 + 2 + 6))
+    for nid, model, grant, folder in rows:
+        print(f"{nid.ljust(w)}  {model:8}  {grant:40}  {folder}")
+
+    action = "WOULD WRITE" if args.dry_run else "WROTE"
+    print(f"\n{action} {len(rows) if args.dry_run else written} agents -> {dest_root}")
+    by_folder = {}
+    for r in rows:
+        by_folder[r[3]] = by_folder.get(r[3], 0) + 1
+    print("By folder: " + ", ".join(f"{k}={v}" for k, v in sorted(by_folder.items())))
+
+
+if __name__ == "__main__":
+    main()

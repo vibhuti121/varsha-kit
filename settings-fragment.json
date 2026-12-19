@@ -1,0 +1,14 @@
+{
+  "_comment": "DRAFT — merge into ~/.claude/settings.json's hooks object. Not installed.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "~/.claude/hooks/record-checkpoint.sh" },
+          { "type": "command", "command": "~/.claude/hooks/guard-test-edits.sh" }
+        ]
+      }
+    ]
+  }
+}
