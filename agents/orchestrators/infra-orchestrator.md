@@ -45,8 +45,16 @@ FRONTEND_URL=<project's frontend dev URL>
 ```
 
 ## Execution
-Run the project's bootstrap script (`bash agents/setup.sh`), which must read the project/app name,
-redirect URI, and output path from the environment/PROFILE rather than hardcoding them.
+Run **the project's own** bootstrap script, if it has one — the kit ships no provisioning script and
+must not create cloud resources on the operator's account. Take the project/app name, redirect URI
+and output path from the PROFILE or the environment, never from a literal.
+
+If the project has no bootstrap script, do **not** provision silently. Print the exact console URL
+and the settings the operator must enter, and stop. Creating a cloud project, an OAuth client or a
+service account is the operator's call, not yours — on a corporate account it is a policy breach.
+
+**Never print a client secret, token or generated credential to stdout or into a report.** Write it
+to the project's ignored env file and report only the variable name.
 
 > **Example — ExampleApp (illustrative, not prescriptive):**
 > `project_name=exampleapp`, `redirect_uri=http://localhost:8080/login/oauth2/code/google`,
