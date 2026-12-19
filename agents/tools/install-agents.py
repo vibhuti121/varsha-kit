@@ -40,6 +40,7 @@ from pathlib import Path
 
 KIT_ROOT = Path(__file__).resolve().parent.parent          # ~/varsha-kit/agents
 GRAPH = KIT_ROOT / "graph.json"
+OPTIONAL_PREFIX = "agents/optional"
 USER_AGENTS = Path.home() / ".claude" / "agents"
 
 # Nodes whose generic agent must DEFER to a hand-tuned project agent: append a fallback clause to
@@ -66,7 +67,8 @@ def yaml_escape(s: str) -> str:
 
 def pick_model(node: dict) -> str:
     """Model tiering: honor an explicit graph hint, else derive by role.
-    micro/ -> haiku; problem-solver/security/migration -> opus; else sonnet."""
+    micro/ -> haiku; problem-solver/security/migration -> opus; else sonnet.
+    Specs under agents/optional/ are outside the micro/ path, so they pin `model` in graph.json."""
     if node.get("model"):
         return node["model"]
     if "/micro/" in node.get("spec", ""):
@@ -123,6 +125,13 @@ def main():
     ap = argparse.ArgumentParser(description="Install Varsha kit agents into a target repo.")
     ap.add_argument("target", help="Target repo root (installs into <target>/.claude/agents/)")
     ap.add_argument("--dry-run", action="store_true", help="Report only; write nothing")
+    ap.add_argument(
+        "--with-realtime",
+        action="store_true",
+        help="Also install agents/optional/realtime/ (WebRTC, TURN/ICE, signaling, session state). "
+             "Skipped by default: they are dormant unless the PROJECT PROFILE says realtime: yes, "
+             "and an unused agent is still prompt weight at selection time.",
+    )
     args = ap.parse_args()
 
     target = Path(args.target).expanduser().resolve()
@@ -131,6 +140,16 @@ def main():
 
     graph = json.loads(GRAPH.read_text())
     nodes = [n for n in graph["nodes"] if n.get("spec")]
+
+    skipped_optional = []
+    if not args.with_realtime:
+        keep = []
+        for n in nodes:
+            if n["spec"].startswith(f"{OPTIONAL_PREFIX}/"):
+                skipped_optional.append(n["id"])
+            else:
+                keep.append(n)
+        nodes = keep
 
     # within-batch uniqueness
     ids = [n["id"] for n in nodes]
@@ -177,6 +196,12 @@ def main():
     print("-" * (w + 2 + 8 + 2 + 40 + 2 + 6))
     for nid, model, grant, folder in rows:
         print(f"{nid.ljust(w)}  {model:8}  {grant:40}  {folder}")
+
+    if skipped_optional:
+        print(f"\nSKIPPED {len(skipped_optional)} optional realtime agent(s): "
+              f"{', '.join(sorted(skipped_optional))}")
+        print("Pass --with-realtime if the project has a realtime surface "
+              "(coturn, socket.io, RTCPeerConnection, a signaling or videocall service).")
 
     action = "WOULD WRITE" if args.dry_run else "WROTE"
     print(f"\n{action} {len(rows) if args.dry_run else written} agents -> {dest_root}")
