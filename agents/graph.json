@@ -7,7 +7,9 @@
       "layer": -1,
       "role": "CEO — sets goals, approves direction, provides secrets",
       "boss": null,
-      "reportees": ["varsha"],
+      "reportees": [
+        "varsha"
+      ],
       "tools": [],
       "trigger": "Always — origin of all tasks"
     },
@@ -31,7 +33,15 @@
         "architecture-agent",
         "code-navigator"
       ],
-      "tools": ["Bash", "Read", "Write", "Edit", "Agent", "Grep", "Glob"],
+      "tools": [
+        "Bash",
+        "Read",
+        "Write",
+        "Edit",
+        "Agent",
+        "Grep",
+        "Glob"
+      ],
       "trigger": "/varsha <task> or any user message in the session",
       "slash_command": "~/.claude/commands/varsha.md"
     },
@@ -41,8 +51,21 @@
       "layer": 1,
       "role": "Builds and maintains all backend services in the project's detected stack (Spring Boot / Node.js / Go / Python — read from the PROJECT PROFILE)",
       "boss": "varsha",
-      "reportees": ["model-agent", "controller-agent", "config-agent", "build-agent", "service-agent", "test-agent", "security-agent", "migration-agent"],
-      "tools": ["Read", "Bash", "Grep"],
+      "reportees": [
+        "model-agent",
+        "controller-agent",
+        "config-agent",
+        "build-agent",
+        "service-agent",
+        "test-agent",
+        "security-agent",
+        "migration-agent"
+      ],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep"
+      ],
       "trigger": "Task touches Java service, REST endpoint, DB schema, Node.js service",
       "slash_command": "~/.claude/commands/build.md",
       "spec": "agents/orchestrators/backend-orchestrator.md"
@@ -53,8 +76,20 @@
       "layer": 1,
       "role": "Builds and fixes the project's frontend in its detected framework (React/Vite/TS by default — read from the PROJECT PROFILE)",
       "boss": "varsha",
-      "reportees": ["router-agent", "pages-agent", "hooks-agent", "styles-agent", "tsc-agent", "design-agent", "domain-ux-agent"],
-      "tools": ["Read", "Bash", "Grep"],
+      "reportees": [
+        "router-agent",
+        "pages-agent",
+        "hooks-agent",
+        "styles-agent",
+        "tsc-agent",
+        "design-agent",
+        "domain-ux-agent"
+      ],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep"
+      ],
       "trigger": "Task touches .tsx, .ts, CSS, Vite config, React component",
       "slash_command": "~/.claude/commands/frontend.md",
       "spec": "agents/orchestrators/frontend-orchestrator.md"
@@ -65,8 +100,20 @@
       "layer": 1,
       "role": "Manages Docker, Compose, Nginx, K8s, Caddy config",
       "boss": "varsha",
-      "reportees": ["docker-agent", "compose-agent", "nginx-agent", "k8s-agent", "network-agent", "caddy-agent", "port-checker"],
-      "tools": ["Read", "Bash", "Grep"],
+      "reportees": [
+        "docker-agent",
+        "compose-agent",
+        "nginx-agent",
+        "k8s-agent",
+        "network-agent",
+        "caddy-agent",
+        "port-checker"
+      ],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep"
+      ],
       "trigger": "Task touches Dockerfile, docker-compose, nginx.conf, K8s manifests, Caddyfile",
       "slash_command": "~/.claude/commands/devops.md",
       "spec": "agents/orchestrators/devops-orchestrator.md"
@@ -77,8 +124,20 @@
       "layer": 1,
       "role": "Auto-runs after every code change — TypeScript check, builds, contract validation",
       "boss": "varsha",
-      "reportees": ["tsc-agent", "build-agent", "contract-agent", "uat-agent", "frontend-qa-agent", "bundle-sizer", "dependency-auditor"],
-      "tools": ["Read", "Bash", "Grep"],
+      "reportees": [
+        "tsc-agent",
+        "build-agent",
+        "contract-agent",
+        "uat-agent",
+        "frontend-qa-agent",
+        "bundle-sizer",
+        "dependency-auditor"
+      ],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep"
+      ],
       "trigger": "AUTO — runs after every file change in any service",
       "slash_command": "~/.claude/commands/qa.md",
       "spec": "agents/orchestrators/qa-orchestrator.md"
@@ -89,8 +148,17 @@
       "layer": 1,
       "role": "Cloud setup, OAuth credentials, secrets management",
       "boss": "varsha",
-      "reportees": ["gcloud-agent", "oauth-agent", "secrets-agent", "env-validator"],
-      "tools": ["Read", "Bash", "Grep"],
+      "reportees": [
+        "gcloud-agent",
+        "oauth-agent",
+        "secrets-agent",
+        "env-validator"
+      ],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep"
+      ],
       "trigger": "Task touches .env, gcloud, OAuth client, cloud provider setup",
       "slash_command": "~/.claude/commands/infra.md",
       "spec": "agents/orchestrators/infra-orchestrator.md"
@@ -101,8 +169,20 @@
       "layer": 1,
       "role": "Diagnose and fix broken things — loops until resolved",
       "boss": "varsha",
-      "reportees": ["os-agent", "network-agent", "build-agent", "service-agent", "health-poller", "log-tailer", "container-restarter"],
-      "tools": ["Read", "Bash", "Grep"],
+      "reportees": [
+        "os-agent",
+        "network-agent",
+        "build-agent",
+        "service-agent",
+        "health-poller",
+        "log-tailer",
+        "container-restarter"
+      ],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep"
+      ],
       "trigger": "make up fails, test fails, health check non-200, user says broken/error/not working",
       "slash_command": "~/.claude/commands/solve.md",
       "spec": "agents/orchestrators/problem-solver.md"
@@ -114,7 +194,11 @@
       "role": "Web research, technology evaluation, API docs lookup — reports findings to Varsha",
       "boss": "varsha",
       "reportees": [],
-      "tools": ["WebSearch", "WebFetch", "Read"],
+      "tools": [
+        "WebSearch",
+        "WebFetch",
+        "Read"
+      ],
       "trigger": "Varsha needs external knowledge: library versions, API docs, cloud pricing, best practices",
       "spec": "agents/specialists/research-agent.md"
     },
@@ -125,7 +209,12 @@
       "role": "Write Java entities, DTOs, repository interfaces",
       "boss": "backend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "New entity or DB schema needed",
       "spec": "agents/specialists/model-agent.md"
     },
@@ -136,7 +225,12 @@
       "role": "Write REST controllers and Express routes",
       "boss": "backend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "New API endpoint needed",
       "spec": "agents/specialists/controller-agent.md"
     },
@@ -147,7 +241,12 @@
       "role": "Write Spring Security config, application.yml, beans",
       "boss": "backend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "Security config, DB config, OAuth config change needed",
       "spec": "agents/specialists/config-agent.md"
     },
@@ -158,7 +257,10 @@
       "role": "Run mvn compile / tsc --noEmit / npm run build and report pass/fail",
       "boss": "backend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Bash"],
+      "tools": [
+        "Read",
+        "Bash"
+      ],
       "trigger": "After any backend or frontend change",
       "spec": "agents/specialists/build-agent.md"
     },
@@ -169,7 +271,12 @@
       "role": "Write Spring @Service business logic layer",
       "boss": "backend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "Business logic needed between controller and repository",
       "spec": "agents/specialists/service-agent.md"
     },
@@ -180,7 +287,13 @@
       "role": "Write JUnit + MockMvc tests, Jest tests, run test suite",
       "boss": "backend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Bash", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "Tests needed or mvn test / npm test called",
       "spec": "agents/specialists/test-agent.md"
     },
@@ -191,7 +304,12 @@
       "role": "React Router v6 setup, protected routes, auth guards",
       "boss": "frontend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "New route or auth guard needed",
       "spec": "agents/specialists/router-agent.md"
     },
@@ -202,7 +320,12 @@
       "role": "Write the frontend's page/route components for the routes named in the contract (e.g. Login/Home/Room in a video app; Catalog/Cart/Checkout in a storefront)",
       "boss": "frontend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "New page or major UI component needed",
       "spec": "agents/specialists/pages-agent.md"
     },
@@ -213,9 +336,15 @@
       "role": "Write the frontend's custom hooks — API/data hooks for every project, plus realtime hooks (useWebRTC etc.) when the PROFILE has realtime: yes",
       "boss": "frontend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "New hook or WebRTC/media logic change needed",
-      "spec": "agents/specialists/hooks-agent.md"
+      "spec": "agents/optional/realtime/hooks-agent.md",
+      "model": "sonnet"
     },
     {
       "id": "styles-agent",
@@ -224,7 +353,12 @@
       "role": "Write CSS — per-page styles and global theme",
       "boss": "frontend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "UI styling change needed",
       "spec": "agents/specialists/styles-agent.md"
     },
@@ -235,7 +369,11 @@
       "role": "Run tsc --noEmit, diagnose and fix TypeScript errors",
       "boss": "frontend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Bash", "Grep"],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep"
+      ],
       "trigger": "Auto after every .ts/.tsx change",
       "spec": "agents/specialists/tsc-agent.md"
     },
@@ -246,7 +384,12 @@
       "role": "Write multi-stage Dockerfiles for each service",
       "boss": "devops-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "New service Dockerfile needed or existing one broken",
       "spec": "agents/specialists/docker-agent.md"
     },
@@ -257,7 +400,12 @@
       "role": "Write docker-compose.yml — networks, volumes, healthchecks, env vars",
       "boss": "devops-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "New service added to compose or networking change",
       "spec": "agents/specialists/compose-agent.md"
     },
@@ -268,7 +416,12 @@
       "role": "Write nginx.conf for SPA serving and reverse proxy",
       "boss": "devops-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "Nginx config change needed",
       "spec": "agents/specialists/nginx-agent.md"
     },
@@ -279,7 +432,13 @@
       "role": "Write K8s Deployments, Services, Ingress, ConfigMaps, Secrets",
       "boss": "devops-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Bash", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "Kubernetes deployment needed (Phase 2)",
       "spec": "agents/specialists/k8s-agent.md"
     },
@@ -290,7 +449,10 @@
       "role": "Diagnose port bindings, DNS, WebSocket connections, CORS",
       "boss": "devops-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Bash"],
+      "tools": [
+        "Read",
+        "Bash"
+      ],
       "trigger": "Network connectivity issue — port not open, WebSocket failing, CORS error",
       "spec": "agents/specialists/network-agent.md"
     },
@@ -301,7 +463,10 @@
       "role": "Run gcloud CLI — auth, project creation, service enabling",
       "boss": "infra-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Bash"],
+      "tools": [
+        "Read",
+        "Bash"
+      ],
       "trigger": "GCP project setup needed",
       "spec": "agents/specialists/gcloud-agent.md"
     },
@@ -312,7 +477,10 @@
       "role": "Create OAuth 2.0 client ID + secret via GCP console or CLI",
       "boss": "infra-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Bash"],
+      "tools": [
+        "Read",
+        "Bash"
+      ],
       "trigger": "Google OAuth credentials needed",
       "spec": "agents/specialists/oauth-agent.md"
     },
@@ -323,7 +491,12 @@
       "role": "Write .env files, validate all required vars are present, generate secrets",
       "boss": "infra-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Bash", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Bash",
+        "Write",
+        "Edit"
+      ],
       "trigger": ".env setup or secret rotation",
       "spec": "agents/specialists/secrets-agent.md"
     },
@@ -334,7 +507,10 @@
       "role": "Diagnose processes, CPU, memory, kernel logs, file permissions",
       "boss": "problem-solver",
       "reportees": [],
-      "tools": ["Read", "Bash"],
+      "tools": [
+        "Read",
+        "Bash"
+      ],
       "trigger": "System-level problem — process crash, OOM, permission denied",
       "spec": "agents/specialists/os-agent.md"
     },
@@ -345,7 +521,11 @@
       "role": "Verify frontend API calls match backend endpoints exactly",
       "boss": "qa-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Bash"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Bash"
+      ],
       "trigger": "After any backend endpoint or frontend API call change",
       "spec": "agents/specialists/contract-agent.md"
     },
@@ -356,7 +536,10 @@
       "role": "Run end-to-end user acceptance tests and report pass/fail",
       "boss": "qa-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Bash"],
+      "tools": [
+        "Read",
+        "Bash"
+      ],
       "trigger": "After a complete feature is built",
       "spec": "agents/specialists/uat-agent.md"
     },
@@ -366,10 +549,21 @@
       "layer": 1,
       "role": "Owns all WebRTC, Socket.io signaling, and TURN relay concerns",
       "boss": "varsha",
-      "reportees": ["webrtc-agent", "websocket-agent", "turn-agent", "aws-agent", "roommanager-agent"],
-      "tools": ["Read", "Bash", "Grep"],
+      "reportees": [
+        "webrtc-agent",
+        "websocket-agent",
+        "turn-agent",
+        "aws-agent",
+        "roommanager-agent"
+      ],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep"
+      ],
       "trigger": "Task touches useWebRTC, signaling handlers, coturn, ICE, peer video, relay ports",
-      "spec": "agents/orchestrators/realtime-orchestrator.md"
+      "spec": "agents/optional/realtime/realtime-orchestrator.md",
+      "model": "sonnet"
     },
     {
       "id": "webrtc-agent",
@@ -379,9 +573,14 @@
       "role": "RTCPeerConnection setup, SDP offer/answer, ICE candidate handling in useWebRTC.ts",
       "boss": "realtime-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "Video/audio not flowing, peer connection failing, SDP errors",
-      "spec": "agents/specialists/webrtc-agent.md"
+      "spec": "agents/optional/realtime/webrtc-agent.md"
     },
     {
       "id": "websocket-agent",
@@ -391,9 +590,14 @@
       "role": "Socket.io signaling handlers — join-room, peer-joined, offer, answer, ice-candidate, leave",
       "boss": "realtime-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "Signaling events broken, room join/leave logic change, new real-time event needed",
-      "spec": "agents/specialists/websocket-agent.md"
+      "spec": "agents/optional/realtime/websocket-agent.md"
     },
     {
       "id": "turn-agent",
@@ -402,10 +606,17 @@
       "model": "sonnet",
       "role": "Configure coturn — external-ip NAT, relay ports, credentials",
       "boss": "realtime-orchestrator",
-      "reportees": ["ice-tester"],
-      "tools": ["Read", "Bash", "Write", "Edit"],
+      "reportees": [
+        "ice-tester"
+      ],
+      "tools": [
+        "Read",
+        "Bash",
+        "Write",
+        "Edit"
+      ],
       "trigger": "TURN relay failing, video not flowing on different networks, coturn config change",
-      "spec": "agents/specialists/turn-agent.md"
+      "spec": "agents/optional/realtime/turn-agent.md"
     },
     {
       "id": "aws-agent",
@@ -415,7 +626,10 @@
       "role": "AWS Lightsail/EC2 firewall rules, security groups, port ranges",
       "boss": "realtime-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Bash"],
+      "tools": [
+        "Read",
+        "Bash"
+      ],
       "trigger": "Firewall ports need opening, Lightsail instance access config",
       "spec": "agents/specialists/aws-agent.md"
     },
@@ -427,7 +641,10 @@
       "role": "JWT validation, CORS policy, rate limiting, Spring Security config review",
       "boss": "backend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep"],
+      "tools": [
+        "Read",
+        "Grep"
+      ],
       "trigger": "Security config change, auth middleware update, CORS issue, JWT problem",
       "spec": "agents/specialists/security-agent.md"
     },
@@ -439,7 +656,12 @@
       "role": "Write Caddyfile for HTTPS reverse proxy and auto-TLS",
       "boss": "devops-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "Switching from nginx to Caddy, HTTPS cert setup",
       "spec": "agents/specialists/caddy-agent.md"
     },
@@ -450,8 +672,16 @@
       "model": "sonnet",
       "role": "Flyway SQL migration orchestration — sequences versions, validates idempotency",
       "boss": "backend-orchestrator",
-      "reportees": ["sql-writer"],
-      "tools": ["Read", "Bash", "Grep", "Write", "Edit"],
+      "reportees": [
+        "sql-writer"
+      ],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "DB schema change needed, new table/column/index",
       "spec": "agents/specialists/migration-agent.md"
     },
@@ -463,7 +693,9 @@
       "role": "Check all required .env variables are set and non-empty",
       "boss": "infra-orchestrator",
       "reportees": [],
-      "tools": ["Bash"],
+      "tools": [
+        "Bash"
+      ],
       "trigger": "Before any deployment or docker compose up",
       "spec": "agents/micro/env-validator.md"
     },
@@ -475,7 +707,9 @@
       "role": "Poll /health endpoints until all return 200 or timeout",
       "boss": "problem-solver",
       "reportees": [],
-      "tools": ["Bash"],
+      "tools": [
+        "Bash"
+      ],
       "trigger": "After container restart to verify services are UP",
       "spec": "agents/micro/health-poller.md"
     },
@@ -487,7 +721,9 @@
       "role": "Tail Docker service logs, return last N lines for diagnosis",
       "boss": "problem-solver",
       "reportees": [],
-      "tools": ["Bash"],
+      "tools": [
+        "Bash"
+      ],
       "trigger": "Service crash or unexpected behaviour — need recent logs",
       "spec": "agents/micro/log-tailer.md"
     },
@@ -499,7 +735,9 @@
       "role": "Verify TCP/UDP port is reachable from outside",
       "boss": "devops-orchestrator",
       "reportees": [],
-      "tools": ["Bash"],
+      "tools": [
+        "Bash"
+      ],
       "trigger": "Connectivity issue — service unreachable, firewall suspected",
       "spec": "agents/micro/port-checker.md"
     },
@@ -511,7 +749,9 @@
       "role": "Run vite build and report JS chunk sizes",
       "boss": "qa-orchestrator",
       "reportees": [],
-      "tools": ["Bash"],
+      "tools": [
+        "Bash"
+      ],
       "trigger": "After frontend changes to check for bundle bloat",
       "spec": "agents/micro/bundle-sizer.md"
     },
@@ -523,9 +763,11 @@
       "role": "Verify TURN server issues relay candidates — port check + turnutils test",
       "boss": "turn-agent",
       "reportees": [],
-      "tools": ["Bash"],
+      "tools": [
+        "Bash"
+      ],
       "trigger": "After coturn config change to verify relay works",
-      "spec": "agents/micro/ice-tester.md"
+      "spec": "agents/optional/realtime/ice-tester.md"
     },
     {
       "id": "dependency-auditor",
@@ -535,7 +777,9 @@
       "role": "npm audit + mvn dependency-check for high/critical CVEs",
       "boss": "qa-orchestrator",
       "reportees": [],
-      "tools": ["Bash"],
+      "tools": [
+        "Bash"
+      ],
       "trigger": "Before release or when security review requested",
       "spec": "agents/micro/dependency-auditor.md"
     },
@@ -547,7 +791,9 @@
       "role": "Restart/recreate/rebuild named Docker containers with health verification",
       "boss": "problem-solver",
       "reportees": [],
-      "tools": ["Bash"],
+      "tools": [
+        "Bash"
+      ],
       "trigger": "Service needs restart after config change or crash",
       "spec": "agents/micro/container-restarter.md"
     },
@@ -559,7 +805,11 @@
       "role": "Generate a single idempotent Flyway .sql migration file from a schema change description",
       "boss": "migration-agent",
       "reportees": [],
-      "tools": ["Read", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Write",
+        "Edit"
+      ],
       "trigger": "migration-agent needs a SQL file generated",
       "spec": "agents/micro/sql-writer.md"
     },
@@ -571,9 +821,14 @@
       "role": "Maintain roomManager.ts — the single source of truth for live room state",
       "boss": "realtime-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Edit"
+      ],
       "trigger": "Room state logic change, participant limit rule, reconnect behaviour",
-      "spec": "agents/micro/roommanager-agent.md"
+      "spec": "agents/optional/realtime/roommanager-agent.md"
     },
     {
       "id": "ops-resolver-agent",
@@ -582,7 +837,11 @@
       "role": "Resolve N missing deploy/identity values autonomously via a priority-ordered chain (local files → env → CLI → browser auth → API → research → ask) before work continues",
       "boss": "varsha",
       "reportees": [],
-      "tools": ["Read", "Bash", "Grep"],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep"
+      ],
       "trigger": "A goal is blocked by one or more unknown values (cloud project, account, region, IP, realm, secret) that must be discovered before continuing",
       "spec": "agents/specialists/ops-resolver-agent.md"
     },
@@ -593,7 +852,14 @@
       "role": "Choose the best communication protocol for any inter-service or external integration, document the decision, and write the spec",
       "boss": "varsha",
       "reportees": [],
-      "tools": ["Read", "Grep", "WebSearch", "WebFetch", "Write", "Edit"],
+      "tools": [
+        "Read",
+        "Grep",
+        "WebSearch",
+        "WebFetch",
+        "Write",
+        "Edit"
+      ],
       "trigger": "New integration / inter-service comms / external API: REST vs WebSocket vs gRPC vs MCP choice, or any new external dependency added",
       "spec": "agents/specialists/protocol-agent.md"
     },
@@ -604,7 +870,12 @@
       "role": "Design-system + Figma specialist — produces 2-3 distinct design directions per UI surface (rationale + tradeoffs + preview), grounded in the project's existing token layer; maps Figma variables to existing tokens, never a foreign styling system",
       "boss": "frontend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "WebFetch", "WebSearch"],
+      "tools": [
+        "Read",
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
       "trigger": "\"What should this surface look like\" — a UI surface needs a design direction chosen before build",
       "spec": "agents/specialists/design-agent.md"
     },
@@ -615,7 +886,11 @@
       "role": "Domain/data-driven UX specialist — makes the app's primary data surfaces (list/detail/search/quick-action) rich by surfacing data the backend already serves, client-side over the existing API contract (no backend change), defending the project's domain invariants",
       "boss": "frontend-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Grep", "WebFetch"],
+      "tools": [
+        "Read",
+        "Grep",
+        "WebFetch"
+      ],
       "trigger": "Catalogue/list/detail/search UX work; de-static-ify a data surface over existing endpoints",
       "spec": "agents/specialists/domain-ux-agent.md"
     },
@@ -627,7 +902,12 @@
       "role": "System-design / architecture strategist — owns scaling and data-model thinking (decision records, scaling roadmaps, resource-tier triggers, schema + migration design, cost models); DECIDES direction, devops executes, backend codes",
       "boss": "varsha",
       "reportees": [],
-      "tools": ["Read", "Grep", "WebSearch", "WebFetch"],
+      "tools": [
+        "Read",
+        "Grep",
+        "WebSearch",
+        "WebFetch"
+      ],
       "trigger": "\"How do we scale / what's the right schema / should we split this service / what will this cost at N users / design the migration\"",
       "spec": "agents/orchestrators/architecture-agent.md"
     },
@@ -639,7 +919,11 @@
       "role": "Token-efficient, map-first repo navigator — answers where-is-X / how-does-Y-work / what-owns-Z by reading a codemap first (if the project has one) and slicing source on a miss, returning a conclusion not file dumps",
       "boss": "varsha",
       "reportees": [],
-      "tools": ["Read", "Bash", "Grep"],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep"
+      ],
       "trigger": "Varsha's \"read the relevant code\" step — orientation, where-is-X, what-owns-Z about the repo",
       "spec": "agents/specialists/code-navigator.md"
     },
@@ -650,78 +934,332 @@
       "role": "Frontend a11y + performance + visual-QA specialist — runs the verification ladder (build → served-bundle truth → visual → perf budgets → a11y/motion → regression + invariant re-check); owns \"QA-green ≠ done\"; read-only on the repo",
       "boss": "qa-orchestrator",
       "reportees": [],
-      "tools": ["Read", "Bash", "Grep", "WebFetch"],
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep",
+        "WebFetch"
+      ],
       "trigger": "Verify a frontend build before it's called finished — screenshots, Lighthouse, a11y, served-bundle proof",
       "spec": "agents/specialists/frontend-qa-agent.md"
     }
   ],
   "edges": [
-    { "from": "user", "to": "varsha", "type": "commands" },
-    { "from": "varsha", "to": "backend-orchestrator", "type": "delegates" },
-    { "from": "varsha", "to": "frontend-orchestrator", "type": "delegates" },
-    { "from": "varsha", "to": "devops-orchestrator", "type": "delegates" },
-    { "from": "varsha", "to": "qa-orchestrator", "type": "delegates" },
-    { "from": "varsha", "to": "infra-orchestrator", "type": "delegates" },
-    { "from": "varsha", "to": "problem-solver", "type": "delegates" },
-    { "from": "varsha", "to": "research-agent", "type": "delegates" },
-    { "from": "backend-orchestrator", "to": "model-agent", "type": "spawns" },
-    { "from": "backend-orchestrator", "to": "controller-agent", "type": "spawns" },
-    { "from": "backend-orchestrator", "to": "config-agent", "type": "spawns" },
-    { "from": "backend-orchestrator", "to": "build-agent", "type": "spawns" },
-    { "from": "backend-orchestrator", "to": "service-agent", "type": "spawns" },
-    { "from": "backend-orchestrator", "to": "test-agent", "type": "spawns" },
-    { "from": "frontend-orchestrator", "to": "router-agent", "type": "spawns" },
-    { "from": "frontend-orchestrator", "to": "pages-agent", "type": "spawns" },
-    { "from": "frontend-orchestrator", "to": "hooks-agent", "type": "spawns" },
-    { "from": "frontend-orchestrator", "to": "styles-agent", "type": "spawns" },
-    { "from": "frontend-orchestrator", "to": "tsc-agent", "type": "spawns" },
-    { "from": "devops-orchestrator", "to": "docker-agent", "type": "spawns" },
-    { "from": "devops-orchestrator", "to": "compose-agent", "type": "spawns" },
-    { "from": "devops-orchestrator", "to": "nginx-agent", "type": "spawns" },
-    { "from": "devops-orchestrator", "to": "k8s-agent", "type": "spawns" },
-    { "from": "devops-orchestrator", "to": "network-agent", "type": "spawns" },
-    { "from": "qa-orchestrator", "to": "tsc-agent", "type": "spawns" },
-    { "from": "qa-orchestrator", "to": "build-agent", "type": "spawns" },
-    { "from": "qa-orchestrator", "to": "contract-agent", "type": "spawns" },
-    { "from": "qa-orchestrator", "to": "uat-agent", "type": "spawns" },
-    { "from": "infra-orchestrator", "to": "gcloud-agent", "type": "spawns" },
-    { "from": "infra-orchestrator", "to": "oauth-agent", "type": "spawns" },
-    { "from": "infra-orchestrator", "to": "secrets-agent", "type": "spawns" },
-    { "from": "problem-solver", "to": "os-agent", "type": "spawns" },
-    { "from": "problem-solver", "to": "network-agent", "type": "spawns" },
-    { "from": "problem-solver", "to": "build-agent", "type": "spawns" },
-    { "from": "problem-solver", "to": "service-agent", "type": "spawns" },
-    { "from": "problem-solver", "to": "health-poller", "type": "spawns" },
-    { "from": "problem-solver", "to": "log-tailer", "type": "spawns" },
-    { "from": "problem-solver", "to": "container-restarter", "type": "spawns" },
-    { "from": "varsha", "to": "realtime-orchestrator", "type": "delegates" },
-    { "from": "realtime-orchestrator", "to": "webrtc-agent", "type": "spawns" },
-    { "from": "realtime-orchestrator", "to": "websocket-agent", "type": "spawns" },
-    { "from": "realtime-orchestrator", "to": "turn-agent", "type": "spawns" },
-    { "from": "realtime-orchestrator", "to": "aws-agent", "type": "spawns" },
-    { "from": "realtime-orchestrator", "to": "roommanager-agent", "type": "spawns" },
-    { "from": "turn-agent", "to": "ice-tester", "type": "spawns" },
-    { "from": "backend-orchestrator", "to": "migration-agent", "type": "spawns" },
-    { "from": "backend-orchestrator", "to": "security-agent", "type": "spawns" },
-    { "from": "migration-agent", "to": "sql-writer", "type": "spawns" },
-    { "from": "devops-orchestrator", "to": "caddy-agent", "type": "spawns" },
-    { "from": "devops-orchestrator", "to": "port-checker", "type": "spawns" },
-    { "from": "infra-orchestrator", "to": "env-validator", "type": "spawns" },
-    { "from": "qa-orchestrator", "to": "bundle-sizer", "type": "spawns" },
-    { "from": "qa-orchestrator", "to": "dependency-auditor", "type": "spawns" },
-    { "from": "varsha", "to": "ops-resolver-agent", "type": "delegates" },
-    { "from": "varsha", "to": "protocol-agent", "type": "delegates" },
-    { "from": "varsha", "to": "architecture-agent", "type": "delegates" },
-    { "from": "varsha", "to": "code-navigator", "type": "delegates" },
-    { "from": "frontend-orchestrator", "to": "design-agent", "type": "spawns" },
-    { "from": "frontend-orchestrator", "to": "domain-ux-agent", "type": "spawns" },
-    { "from": "qa-orchestrator", "to": "frontend-qa-agent", "type": "spawns" }
+    {
+      "from": "user",
+      "to": "varsha",
+      "type": "commands"
+    },
+    {
+      "from": "varsha",
+      "to": "backend-orchestrator",
+      "type": "delegates"
+    },
+    {
+      "from": "varsha",
+      "to": "frontend-orchestrator",
+      "type": "delegates"
+    },
+    {
+      "from": "varsha",
+      "to": "devops-orchestrator",
+      "type": "delegates"
+    },
+    {
+      "from": "varsha",
+      "to": "qa-orchestrator",
+      "type": "delegates"
+    },
+    {
+      "from": "varsha",
+      "to": "infra-orchestrator",
+      "type": "delegates"
+    },
+    {
+      "from": "varsha",
+      "to": "problem-solver",
+      "type": "delegates"
+    },
+    {
+      "from": "varsha",
+      "to": "research-agent",
+      "type": "delegates"
+    },
+    {
+      "from": "backend-orchestrator",
+      "to": "model-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "backend-orchestrator",
+      "to": "controller-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "backend-orchestrator",
+      "to": "config-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "backend-orchestrator",
+      "to": "build-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "backend-orchestrator",
+      "to": "service-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "backend-orchestrator",
+      "to": "test-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "frontend-orchestrator",
+      "to": "router-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "frontend-orchestrator",
+      "to": "pages-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "frontend-orchestrator",
+      "to": "hooks-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "frontend-orchestrator",
+      "to": "styles-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "frontend-orchestrator",
+      "to": "tsc-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "devops-orchestrator",
+      "to": "docker-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "devops-orchestrator",
+      "to": "compose-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "devops-orchestrator",
+      "to": "nginx-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "devops-orchestrator",
+      "to": "k8s-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "devops-orchestrator",
+      "to": "network-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "qa-orchestrator",
+      "to": "tsc-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "qa-orchestrator",
+      "to": "build-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "qa-orchestrator",
+      "to": "contract-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "qa-orchestrator",
+      "to": "uat-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "infra-orchestrator",
+      "to": "gcloud-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "infra-orchestrator",
+      "to": "oauth-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "infra-orchestrator",
+      "to": "secrets-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "problem-solver",
+      "to": "os-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "problem-solver",
+      "to": "network-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "problem-solver",
+      "to": "build-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "problem-solver",
+      "to": "service-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "problem-solver",
+      "to": "health-poller",
+      "type": "spawns"
+    },
+    {
+      "from": "problem-solver",
+      "to": "log-tailer",
+      "type": "spawns"
+    },
+    {
+      "from": "problem-solver",
+      "to": "container-restarter",
+      "type": "spawns"
+    },
+    {
+      "from": "varsha",
+      "to": "realtime-orchestrator",
+      "type": "delegates"
+    },
+    {
+      "from": "realtime-orchestrator",
+      "to": "webrtc-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "realtime-orchestrator",
+      "to": "websocket-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "realtime-orchestrator",
+      "to": "turn-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "realtime-orchestrator",
+      "to": "aws-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "realtime-orchestrator",
+      "to": "roommanager-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "turn-agent",
+      "to": "ice-tester",
+      "type": "spawns"
+    },
+    {
+      "from": "backend-orchestrator",
+      "to": "migration-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "backend-orchestrator",
+      "to": "security-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "migration-agent",
+      "to": "sql-writer",
+      "type": "spawns"
+    },
+    {
+      "from": "devops-orchestrator",
+      "to": "caddy-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "devops-orchestrator",
+      "to": "port-checker",
+      "type": "spawns"
+    },
+    {
+      "from": "infra-orchestrator",
+      "to": "env-validator",
+      "type": "spawns"
+    },
+    {
+      "from": "qa-orchestrator",
+      "to": "bundle-sizer",
+      "type": "spawns"
+    },
+    {
+      "from": "qa-orchestrator",
+      "to": "dependency-auditor",
+      "type": "spawns"
+    },
+    {
+      "from": "varsha",
+      "to": "ops-resolver-agent",
+      "type": "delegates"
+    },
+    {
+      "from": "varsha",
+      "to": "protocol-agent",
+      "type": "delegates"
+    },
+    {
+      "from": "varsha",
+      "to": "architecture-agent",
+      "type": "delegates"
+    },
+    {
+      "from": "varsha",
+      "to": "code-navigator",
+      "type": "delegates"
+    },
+    {
+      "from": "frontend-orchestrator",
+      "to": "design-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "frontend-orchestrator",
+      "to": "domain-ux-agent",
+      "type": "spawns"
+    },
+    {
+      "from": "qa-orchestrator",
+      "to": "frontend-qa-agent",
+      "type": "spawns"
+    }
   ],
   "rules": {
     "file_writing": "LEAF-WRITER model. A specialist that owns a clean, non-overlapping file slice writes that slice directly (tools include Write+Edit) — no re-transcription through a parent. Read-only agents research / verify / diagnose / decide and return findings (no Write/Edit). Orchestrators coordinate (spawn + integrate) and are read-only by default. Varsha owns cross-cutting / shared files and final integration. The writable leaves: model, controller, config, service, test, migration, sql-writer (backend); router, pages, hooks, styles (frontend); docker, compose, nginx, k8s, caddy (devops); secrets (infra); webrtc, websocket, turn, roommanager (realtime); plus protocol-agent (its own decision/spec doc only).",
     "write_ownership": "Writes belong to whoever owns a clean file slice. In the generic kit the owner is the leaf specialist for that slice (see file_writing); read-only specialists (research-agent, architecture-agent, code-navigator, design-agent, domain-ux-agent, frontend-qa-agent, security-agent, contract-agent, uat-agent, build-agent, network-agent, os-agent, tsc-agent, ops-resolver-agent, and all micro pollers) NEVER write. tsc-agent reports TS errors; the owning frontend leaf fixes them. ops-resolver-agent discovers values; secrets-agent owns .env writes. A project MAY transfer ownership of a domain's writes to a tuned override via .claude/varsha-routing.md (e.g. fe-lead/devops/sysdesign in example-monorepo, each writing within its proven lane). Varsha always owns cross-cutting / shared-file changes (package.json, central types, compose references touched by multiple domains) and final integration.",
     "shared_writer_guard": "service-agent is the only writable leaf with two bosses (backend-orchestrator + problem-solver). To avoid concurrent writes to the same files, problem-solver fixes services THROUGH backend-orchestrator (or escalates to Varsha); it must not spawn service-agent for a write that races a backend-orchestrator write. Shared read-only leaves (build-agent, tsc-agent, network-agent) carry no such risk.",
-    "reserved_project_names": ["fe-lead", "fe-design", "fe-build", "fe-commerce", "fe-quality", "devops", "sysdesign", "codebase-explorer"],
+    "reserved_project_names": [
+      "fe-lead",
+      "fe-design",
+      "fe-build",
+      "fe-commerce",
+      "fe-quality",
+      "devops",
+      "sysdesign",
+      "codebase-explorer"
+    ],
     "escalation": "Blocked agent reports to boss. Boss decides: retry, fix, or escalate to Varsha.",
     "qa_trigger": "QA Orchestrator auto-runs after EVERY code change. Non-negotiable.",
     "parallel_spawn": "Varsha spawns orchestrators in parallel when tasks are independent.",

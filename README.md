@@ -9,7 +9,9 @@ keys or project identity inside.
 | Path | What it is |
 |---|---|
 | `commands/varsha.md` | the root orchestrator (v2, ~119 lines) — scope, route, gate |
-| `agents/` | 62 generic specs (8 lifecycle, 8 orchestrators, 36 specialists, 10 micro) + `graph.json` |
+| `agents/` | 62 specs + `graph.json` — 7 orchestrators, 32 specialists, 8 micro install by default (47) |
+| `agents/optional/realtime/` | 7 WebRTC / TURN / signaling specs; **not installed** unless `--with-realtime` |
+| `agents/lifecycle/` | 8 SDLC phase specs — **documentation only**, see `scripts/known_orphans.txt` |
 | `agents/tools/install-agents.py` | generates spawnable frontmatter from `graph.json` into a target repo |
 | `hooks/guard-test-edits.sh` | asks before a test file is edited |
 | `hooks/record-checkpoint.sh` | records the clean SHA before the first write of a session |
@@ -35,6 +37,14 @@ The agent fleet is installed **per repo**, not globally:
 ```bash
 python3 ~/varsha-kit/agents/tools/install-agents.py /path/to/repo --dry-run
 python3 ~/varsha-kit/agents/tools/install-agents.py /path/to/repo
+```
+
+That installs **47** agents. The 7 realtime specs (WebRTC, TURN/ICE, signaling, session state) are
+skipped unless the project actually has a realtime surface — `coturn/`, a `socket.io` dependency,
+`RTCPeerConnection` in `src`, or a signaling / videocall service:
+
+```bash
+python3 ~/varsha-kit/agents/tools/install-agents.py /path/to/repo --with-realtime   # 54 agents
 ```
 
 ## Read this before you expect it to help
