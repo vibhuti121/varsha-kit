@@ -15,6 +15,9 @@ keys or project identity inside.
 | `hooks/record-checkpoint.sh` | records the clean SHA before the first write of a session |
 | `output-styles/founder.md` | voice and formatting, with no sub-agent round-trip |
 | `settings-fragment.json` | the hooks block to merge into `~/.claude/settings.json` |
+| `PROJECT-PROFILE.md` | the runtime parameterization layer every spec reads at Step 0 |
+| `docs/SCOPE.md` | who it is for, who it is not for, and the measured result |
+| `docs/GENERALIZATION.md` | the six rules that keep a spec stack-agnostic |
 
 ## Install
 
