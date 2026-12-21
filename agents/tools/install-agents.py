@@ -32,6 +32,8 @@ Re-running overwrites the generated copies (idempotent). Names are asserted uniq
 batch and checked against ~/.claude/agents/ (a collision there would silently drop one agent).
 """
 
+from __future__ import annotations  # PEP 604 "set | None" hints on Python 3.9 (macOS system python3)
+
 import argparse
 import json
 import re
